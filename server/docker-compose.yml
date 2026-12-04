@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: starsailors-db
+    environment:
+      POSTGRES_DB: starsailors
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  gameserver:
+    build: .
+    container_name: starsailors-server
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_URLS: http://0.0.0.0:56727
+      ConnectionStrings__GameDb: "Host=postgres;Port=5432;Database=starsailors;Username=postgres;Password=postgres"
+      GameServer__PublicIp: "103.146.124.205"
+      GameServer__GamePort: "443"
+    ports:
+      - "56727:56727"
+    volumes:
+      - ./cdn:/app/cdn:ro
+
+volumes:
+  pgdata:

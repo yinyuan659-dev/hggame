@@ -1,0 +1,2 @@
+{"error":{"category":"missing","code":"not_found","message":"No target is open.","remediation":"Open a target first, or pass path (an absolute file path).","retryable":false}}
+

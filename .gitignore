@@ -1,0 +1,69 @@
+# ==== 大体量 / 无用的逆向&资源产物（不入库）====
+cdn_mirror/
+repack/
+dumped/
+newapk/
+xapk_extract/
+apk_extract/
+base_assets_full/
+base_assets_extract/
+craft-anything/
+server_backup/
+tools/pgsql-portable/
+tools/dotnet-sdk/
+tools/*strings*.txt
+tools/all_strings.txt
+tools/dex_*.txt
+tools/*.bin
+tools/*.txt
+server/tools/codegen/out/
+
+# ==== 大二进制 / 安装包 / 镜像 ====
+*.apk
+*.xapk
+*.obb
+*.so
+*.so.xz
+*.xz
+*.zip
+*.7z
+*.rar
+*.exe
+*.dll
+*.vmdk
+*.img
+*.dat
+*.bin
+*.pma
+*.pdb
+*.nupkg
+
+# ==== 截图 / 抓取日志 / 临时 ====
+tools/*.png
+tools/*.log
+tools/logcat_full.txt
+tools/scan_list.log
+tools/probe*.log
+tools/*.idx.json
+*.tmp
+
+# ==== .NET / Node 构建产物 ====
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/.vs/
+**/.vscode/
+**/.idea/
+*.user
+
+# ==== OS ====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==== 允许保留的小体量二进制（白名单，覆盖上面的 *.dll 等不适用——这些是源码里的） ====
+!server/**/*.cs
+!gm-panel/**/*.cs
+!gm-panel/**/*.ts
+!gm-panel/**/*.vue

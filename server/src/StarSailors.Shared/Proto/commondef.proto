@@ -1,0 +1,52 @@
+// Reconstructed from the client's Google.Protobuf generated classes (namespace CommonDef).
+// Field names, numbers and scalar kinds are exact; `repeated` element types that could not
+// be recovered are marked UNKNOWN. Varint encoding is assumed for all integer fields.
+syntax = "proto3";
+package CommonDef;
+option csharp_namespace = "CommonDef";
+
+import "packetenum.proto";
+
+message JsonPacket {
+  int32 PacketID = 1;
+  bytes BytesData = 2;
+}
+
+message UserInfo {
+  string SUID = 1;
+  uint64 AccountUID = 2;
+  uint64 UserUID = 3;
+  string Name = 4;
+  PacketEnum.ServerType ServerType = 5;
+  int32 ServerUID = 6;
+  uint64 GuildUID = 7;
+  int64 LoginTicks = 8;
+  string DID = 9;
+}
+
+message ServerInfo {
+  PacketEnum.ServerType ServerType = 1;
+  int32 ServerUID = 2;
+  string Ip = 3;
+  int32 Port = 4;
+  int32 GameServerUID = 5;
+  int32 ChatServerUID = 6;
+  int32 CurUserCnt = 7;
+  int32 MaxUserCnt = 8;
+  int32 ChatServerChannel = 9;
+  int32 IsBlock = 10;
+  int64 NextUpdateTimeTicks = 11;
+  int32 IsOutOfService = 12;
+  int32 ActionType = 13;
+  int32 ForceAction = 14;
+}
+
+message LoginInfo {
+  uint64 AccountUID = 1;
+  string SUID = 2;
+  string Name = 3;
+  int32 ServerUID = 4;
+  int64 LoginTicks = 5;
+  string DID = 6;
+  string LogineTime = 7;
+}

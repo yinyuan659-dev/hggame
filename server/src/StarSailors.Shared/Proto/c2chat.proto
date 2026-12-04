@@ -1,0 +1,75 @@
+// Reconstructed from the client's Google.Protobuf generated classes (namespace C2Chat).
+// Field names, numbers and scalar kinds are exact; `repeated` element types that could not
+// be recovered are marked UNKNOWN. Varint encoding is assumed for all integer fields.
+syntax = "proto3";
+package C2Chat;
+option csharp_namespace = "C2Chat";
+
+enum ID {
+  ID_None = 0;
+  ID_FriendChatting = 1000;
+  ID_GuildMemChatting = 1001;
+  ID_GuildChatting = 1002;
+  ID_RegisterUser = 1003;
+  ID_GuildSysChatting = 1004;
+  ID_TestC2ChatDataId = 1005;
+  ID_TestC2ChatPushId = 1006;
+  ID_PingPong = 1007;
+  ID_GameGuardValidGmi = 1008;
+}
+
+message FriendChattingNoti {
+  string RecvSUID = 1;
+  string Msg = 2;
+}
+
+message GuildMemChattingNoti {
+  string RecvSUID = 1;
+  string Msg = 2;
+  uint32 ItemID = 3;
+  uint32 FixTID = 4;
+  uint32 Level = 5;
+  uint32 Title = 6;
+  uint32 Icon = 7;
+  uint32 Border = 8;
+  uint32 RoleType = 9;
+  string LangCode = 10;
+}
+
+message GuildChattingNoti {
+  string Msg = 1;
+}
+
+message GuildSysChattingNoti {
+  uint32 TID = 1;
+  repeated bytes /* UNKNOWN element type */ Params = 2;
+  int32 ChatServerChannel = 3;
+}
+
+message RegisterUserReq {
+  string SUID = 1;
+}
+
+message TestC2ChatData {
+  int32 SubPacketID = 1;
+  int64 UserID = 2;
+  int32 MessageID = 3;
+  int64 CheckTime = 4;
+  string DummyText = 5;
+}
+
+message TestC2ChatPush {
+  int32 SubPacketID = 1;
+  int32 MessageID = 2;
+  string DummyText = 3;
+}
+
+message PingPongReq {
+  uint32 Time = 1;
+}
+
+message GameGuardValidGmiReq {
+  string SUID = 1;
+  string Gmi = 2;
+  int32 GmiSize = 3;
+}

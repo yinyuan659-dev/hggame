@@ -1,0 +1,13 @@
+// Reconstructed from the client's Google.Protobuf generated classes (namespace PacketEnum).
+// Field names, numbers and scalar kinds are exact; `repeated` element types that could not
+// be recovered are marked UNKNOWN. Varint encoding is assumed for all integer fields.
+syntax = "proto3";
+package PacketEnum;
+option csharp_namespace = "PacketEnum";
+
+enum ServerType {
+  None = 0;
+  Game = 1;
+  Chatting = 2;
+  Guild = 3;
+}

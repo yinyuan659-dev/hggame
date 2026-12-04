@@ -1,0 +1,24 @@
+counts: {'proto': 44, 'enum': 166, 'req': 351, 'res': 324, 'table': 247, 'bundle': 55, 'const': 24, 'model': 128}
+table fields typed by naming rule: 0
+routes: 215 in 34 controllers
+
+renamed duplicate: Packet.Req.Team -> Req_Team
+list element unknown: #15604 [('StartTurnRes', 'SeqDamageList'), ('StartTurnRes', 'EnvDamageList')] (best fit CastSkillResult, score 0.0)
+list element unknown: #15568 [('CheatBattlePrepareStartTurnRes', 'PcEntryResetBufCoolTimeList'), ('CheatBattlePrepareStartTurnRes', 'NpcEntryResetBufCoolTimeList')] (best fit BattleSync, score 0.3)
+dictionary value unknown: #8147 InfiniteReplaceReq.ReplaceMap
+dictionary value unknown: #8147 PreStartTurnReq.ReplaceMap
+dictionary value unknown: #8071 AdventInfoBeforeBattleRes.AdventTimeMap
+dictionary value unknown: #8069 AdventRankingRes.AdventRankMap
+dictionary value unknown: #8069 AdventRankingRes.AdventSeasonRankMap
+dictionary value unknown: #7663 AutoClearRes.Items
+dictionary value unknown: #7661 AutoClearRes.Characters
+dictionary value unknown: #7665 AutoClearRes.Pets
+dictionary value unknown: #8084 DataSyncContentsInfoRefreshRes.AdventTimeMap
+dictionary value unknown: #8060 DispatchCharacterRewardRecvRes.Items
+dictionary value unknown: #8060 DispatchCharacterRewardRecvRes.ElementItems
+dictionary value unknown: #8060 DispatchCharacterRewardRecvRes.RoleItems
+dictionary value unknown: #8060 DispatchCharacterRewardRecvRes.DayEffectItems
+dictionary value unknown: #8084 StageEventTimeRes.AdventTimeMap
+dictionary value unknown: #8099 StageEventTimeRes.AdventSeasonEventTimeMap
+dictionary value unknown: #7730 PcBattleLog.TeamBattleLog
+dictionary value unknown: #7652 PcBattleLog.TeamSkillSeqLog

@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+**/.vs/
+**/.vscode/
+**/*.user
+cdn/serverdata/
+cdn/tabledata/
+*.md
+.git/

@@ -1,0 +1,221 @@
+// Reconstructed from the client's Google.Protobuf generated classes (namespace Chat2C).
+// Field names, numbers and scalar kinds are exact; `repeated` element types that could not
+// be recovered are marked UNKNOWN. Varint encoding is assumed for all integer fields.
+syntax = "proto3";
+package Chat2C;
+option csharp_namespace = "Chat2C";
+
+enum ID {
+  ID_None = 0;
+  ID_FriendChatting = 2000;
+  ID_GuildMemChatting = 2001;
+  ID_GuildChatting = 2002;
+  ID_RegisterUser = 2003;
+  ID_GuildSysChatting = 2004;
+  ID_FriendAdd = 2005;
+  ID_FriendDelete = 2006;
+  ID_GuildAcceptJoin = 2007;
+  ID_GuildMemberKick = 2008;
+  ID_UpdateAchievement = 2009;
+  ID_GuildSysMessage = 2010;
+  ID_GuildMemBattleReport = 2011;
+  ID_DoubleLogin = 2012;
+  ID_Notify = 2013;
+  ID_Kick = 2014;
+  ID_GuildJoinRequestReject = 2015;
+  ID_FriendProfileUpdate = 2016;
+  ID_FriendRecvRequestReject = 2017;
+  ID_ChatRateLimiter = 2018;
+  ID_EventUpdate = 2019;
+  ID_MailboxUpdate = 2020;
+  ID_ShopOnOffUpdate = 2021;
+  ID_BattlePassUpdate = 2022;
+  ID_SmartPkgReset = 2023;
+  ID_FriendPointStatusUpdate = 2024;
+  ID_TestChat2CdataId = 2025;
+  ID_TestChat2CpushId = 2026;
+  ID_ChatBotUpdate = 2027;
+  ID_GameGuardValidGmi = 2028;
+  ID_InfiniteWavePeerBless = 2029;
+}
+
+message FriendChattingNoti {
+  string SenderNick = 1;
+  string Msg = 2;
+}
+
+message FriendAddNoti {
+  string SUID = 1;
+  bytes Profile = 2;
+}
+
+message FriendDeleteNoti {
+  string SUID = 1;
+}
+
+message GuildChatProfile {
+  string SUID = 1;
+  string Name = 2;
+  uint32 FixTID = 3;
+  uint32 Level = 4;
+  uint32 Title = 5;
+  uint32 Icon = 6;
+  uint32 Border = 7;
+  uint32 RoleType = 8;
+  uint64 UserUID = 9;
+}
+
+message GuildMemChattingNoti {
+  int64 Sequence = 1;
+  string Msg = 2;
+  uint32 ItemID = 3;
+  int64 Ticks = 4;
+  GuildChatProfile Profile = 5;
+  int64 GuildUID = 6;
+}
+
+message GuildChattingNoti {
+  string SenderNick = 1;
+  string Msg = 2;
+}
+
+message GuildSysChattingNoti {
+  uint32 TID = 1;
+  repeated bytes /* UNKNOWN element type */ Params = 2;
+  bool MultiMsg = 3;
+}
+
+message GuildSysMessageNoti {
+  uint32 TID = 1;
+  repeated bytes /* UNKNOWN element type */ Params = 2;
+}
+
+message GuildAcceptJoinNoti {
+  uint64 GuildUID = 1;
+}
+
+message GuildMemberKickNoti {
+  string SUID = 1;
+}
+
+message RegisterUserRes {
+  int32 ErrorCode = 1;
+}
+
+message UpdateAchievementNoti {
+  bytes Achievement = 1;
+}
+
+message GuildMemBattleReportNoti {
+  string SUID = 1;
+  double Damage = 2;
+  uint32 StageTID = 3;
+  int64 BattleUtcTicks = 4;
+  string JsonTeamList = 5;
+}
+
+message DoubleLoginNoti {
+  int32 ErrorCode = 1;
+}
+
+message NotifyMessageNoti {
+  int64 MessageID = 1;
+  int64 EndTimeUtcTicks = 2;
+  int32 ShowSeconds = 3;
+  string MessageKoKR = 4;
+  string MessageEnUS = 5;
+  string MessageIdID = 6;
+  string MessageViVN = 7;
+  string MessageThTH = 8;
+  string MessageJaJP = 9;
+  string MessageZhCN = 10;
+  string MessageZhTW = 11;
+}
+
+message KickMessageNoti {
+  int64 MessageID = 1;
+  int64 UserUID = 2;
+  string MessageKoKR = 3;
+  string MessageEnUS = 4;
+  string MessageIdID = 5;
+  string MessageViVN = 6;
+  string MessageThTH = 7;
+  string MessageJaJP = 8;
+  string MessageZhCN = 9;
+  string MessageZhTW = 10;
+}
+
+message GuildJoinRequestRejectNoti {
+  uint64 GuildUID = 1;
+}
+
+message FriendProfileUpdateNoti {
+  string SUID = 1;
+  bytes Profile = 2;
+}
+
+message FriendRecvRequestRejectNoti {
+  string SUID = 1;
+}
+
+message ChatRateLimiterNoti {
+  int32 ErrorCode = 1;
+  int64 ExpireTimeTicks = 2;
+}
+
+message EventUpdateNoti {
+  int64 MessageID = 1;
+}
+
+message MailboxUpdateNoti {
+  int64 UpdateTime = 1;
+}
+
+message ShopOnOffUpdateNoti {
+  int64 MessageID = 1;
+}
+
+message BattlePassUpdateNoti {
+  int64 MessageID = 1;
+}
+
+message SmartPkgResetNoti {
+  int32 ProductID = 1;
+  uint32 ShowGroupNo = 2;
+}
+
+message FriendPointStatusUpdateNoti {
+  string SUID = 1;
+  string FriendSUID = 2;
+  int32 PointSendStatus = 3;
+  int32 PointRecvStatus = 4;
+}
+
+message TestChat2CData {
+  int32 SubPacketID = 1;
+  int64 UserID = 2;
+  int32 MessageID = 3;
+  int64 CheckTime = 4;
+  string DummyText = 5;
+}
+
+message TestChat2CPush {
+  int32 SubPacketID = 1;
+  int32 MessageID = 2;
+  string DummyText = 3;
+}
+
+message ChatBotUpdateNoti {
+  string SUID = 1;
+  int32 CharTID = 2;
+}
+
+message InfiniteWavePeerBlessNoti {
+  int64 ClearUserUID = 1;
+  int32 Season = 2;
+  int32 BestWave = 3;
+}
+
+message GameGuardValidGmiRes {
+  int32 GmiResult = 1;
+}

@@ -1,0 +1,26 @@
+{
+  "LiveVersion": {
+    "Android": "1.4.08",
+    "iOS": "1.4.08",
+    "PC": "1.4.08"
+  },
+  "LiveServerInfo": {
+    "BuildType": "Live",
+    "ServerURL": "sailor-live-game.qpyou.cn",
+    "ServerPort": 443,
+    "ChattingServerURL": "sailor-live-game.qpyou.cn",
+    "ChattingServerPort": 17778
+  },
+  "ReviewServerInfo": {
+    "BuildType": "Review",
+    "ServerURL": "sailor-review.qpyou.cn",
+    "ServerPort": 5140,
+    "ChattingServerURL": "sailor-review.qpyou.cn",
+    "ChattingServerPort": 17778
+  },
+  "ServerInfo": {
+    "Android": {},
+    "iOS": {},
+    "PC": {}
+  }
+}

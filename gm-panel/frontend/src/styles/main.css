@@ -1,0 +1,161 @@
+/* ---------- 暗色主题基调（在 Element Plus dark css-vars 之上微调） ---------- */
+html.dark {
+  color-scheme: dark;
+  --el-color-primary: #4c8dff;
+  --el-color-primary-light-3: #3a6cc4;
+  --el-color-primary-light-5: #305699;
+  --el-color-primary-light-7: #243f6f;
+  --el-color-primary-light-8: #1e3359;
+  --el-color-primary-light-9: #182844;
+  --el-color-primary-dark-2: #6fa3ff;
+  --el-bg-color-page: #0d1017;
+  --el-bg-color: #151a23;
+  --el-bg-color-overlay: #1b212c;
+  --el-fill-color-blank: #151a23;
+  --el-border-color: #2c3442;
+  --el-border-color-light: #262d3a;
+  --el-border-color-lighter: #212835;
+
+  --gm-aside-bg: #10141c;
+  --gm-header-bg: #131822;
+  --gm-header-height: 56px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--el-bg-color-page);
+  color: var(--el-text-color-primary);
+  font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', '微软雅黑', Arial,
+    sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--el-color-primary);
+  text-decoration: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #343d4d;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- 页面通用块 ---------- */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.page-card.el-card {
+  border-radius: 8px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.toolbar .spacer {
+  flex: 1;
+}
+
+.toolbar .el-input,
+.toolbar .el-select {
+  width: 220px;
+}
+
+.toolbar .el-date-editor {
+  flex: 0 1 380px;
+}
+
+.table-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+  overflow-x: auto;
+}
+
+.text-muted {
+  color: var(--el-text-color-secondary);
+}
+
+.text-danger {
+  color: var(--el-color-danger);
+}
+
+.text-success {
+  color: var(--el-color-success);
+}
+
+.mono {
+  font-family: Consolas, 'SFMono-Regular', Menlo, monospace;
+}
+
+.json-block {
+  margin: 0;
+  padding: 12px;
+  max-height: 360px;
+  overflow: auto;
+  border-radius: 6px;
+  background: #0b0e14;
+  border: 1px solid var(--el-border-color-lighter);
+  font-family: Consolas, 'SFMono-Regular', Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.readonly-tip {
+  margin-bottom: 16px;
+}
+
+.el-dialog {
+  max-width: calc(100vw - 24px);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 768px) {
+  .toolbar .el-input,
+  .toolbar .el-select,
+  .toolbar .el-date-editor {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .toolbar .spacer {
+    display: none;
+  }
+
+  .table-footer {
+    justify-content: flex-start;
+  }
+
+  .el-descriptions {
+    overflow-x: auto;
+  }
+}

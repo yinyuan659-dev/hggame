@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- 关闭隐式 using：生成代码刻意不引入 System（客户端存在 Version 等与 System.* 冲突的类型名），
+         所需命名空间由 GlobalUsings.cs 显式声明。 -->
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <RootNamespace>StarSailors.Shared</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Google.Protobuf" Version="3.27.2" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <!-- .proto 文件仅作协议参考，不参与编译 -->
+  <ItemGroup>
+    <None Include="Proto\*.proto" />
+  </ItemGroup>
+
+</Project>
