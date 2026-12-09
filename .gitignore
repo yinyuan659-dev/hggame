@@ -67,3 +67,14 @@ desktop.ini
 !gm-panel/**/*.cs
 !gm-panel/**/*.ts
 !gm-panel/**/*.vue
+tools/eternium/MAC_TRANSFER/
+tools/eternium/pairip_agents/**/*.apk
+tools/eternium/pairip_agents/**/*.so
+tools/eternium/pairip_agents/**/*.bin
+tools/eternium/pairip_agents/**/*.png
+tools/eternium/pairip_agents/**/*.xml
+tools/eternium/pairip_agents/**/*.idsig
+tools/eternium/pairip_agents/**/tomb*.txt
+tools/eternium/winlator/**/*.apk
+tools/eternium/winlator/**/*.png
+tools/eternium/winlator/goldberg/
