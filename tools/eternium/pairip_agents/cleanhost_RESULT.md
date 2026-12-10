@@ -1,3 +1,20 @@
+# ✅✅✅ 64 位当前版无壳包 — 华为真机零弹窗进游戏 (2026-12-10)
+
+**arm64 版做出来了**，华为 FNE-AN00(Android14) 上 `primaryCpuAbi=arm64-v8a` 64 位运行，**无 ABI 弹窗 + 无 billing 弹窗**，版本仍是当前 1.50.31。
+
+## 关键：base 架构无关，90% 复用
+- `zx.apkm`(1.50.31 完整 bundle) 里有 `split_config.arm64_v8a.apk` → 含 **1.50.31 的 arm64 游戏引擎** `libAPPmageandminions.so`(15.7MB)。
+- **base_baked.signed.apk（烤字符串+VMRunner stub+billing 修复）是架构无关的 → 零改动复用**；en/mdpi/assets 同理。
+- arm64 clean config 做法(同 v7a 配方)：换干净 arm64 libs3e + 删 libpairipcore + 删 Amazon + debug 重签。
+- **libs3e 兼容性验证**：155arm64(1.5.5 干净) vs 1.50.31 arm64(带壳) 的 libs3e 导出 **518 vs 518，零差异**；干净的无 pairip 引用，带壳的有 pairip/ExecuteProgram/libpairipcore。完美 drop-in（32 位那次是 552 零差异）。
+- 产物：`eternium_arm64/config.arm64_v8a.aligned.apk`(debug 签 `435712fc`)；安装 = base_baked + 这个 arm64 config + en/mdpi/assets。
+
+## 工具
+- `elf_exports.py` : ELF64 dynsym 导出对比 + pairip 引用检测
+- `build_arm64_config.py` : 组干净 arm64 config 分包
+
+---
+
 # ✅✅ 全线打通 — 无壳包进游戏可玩 (2026-12-10)
 
 **验收达成**：自签名、无 pairip、无 VM 依赖的无壳包在 LDPlayer 进到游戏主菜单并完全可玩（进到小镇、收到官方邮件、UI/字符串全正常）。
