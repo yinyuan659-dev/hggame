@@ -1,0 +1,4550 @@
+{
+ "heroes": {
+  "HERO-2599354E-2F2D6F4F-F956EE29-09571501C2321040A9FFF64CB79FA4CC": {
+   "abilityLevel": {
+    "arcanebolts": 1,
+    "arclightning": 1,
+    "blink_mage": 1,
+    "blizzard": 1,
+    "celerity": 1,
+    "death_from_above": 1,
+    "endurance": 1,
+    "firebolt": 1,
+    "fleetfooted": 1,
+    "frost_beam": 1,
+    "frostbolt": 1,
+    "frostnova": 1,
+    "glasscannon": 1,
+    "immolate": 1,
+    "intense_training": 1,
+    "magearmor": 1,
+    "paradox": 1,
+    "power_infusion": 1,
+    "singularity": 1,
+    "timewarp": 1
+   },
+   "abilityUpgradeSetup": [
+    {
+     "ability": "",
+     "startTime": 0,
+     "state": "empty"
+    },
+    {
+     "ability": "",
+     "startTime": 0,
+     "state": "locked"
+    },
+    {
+     "ability": "",
+     "startTime": 0,
+     "state": "locked"
+    }
+   ],
+   "challengeLevel": 1,
+   "champXpID": "main",
+   "championPoints": null,
+   "checksum": 587595295,
+   "class": "Mage",
+   "collection": {
+    "creatures": null
+   },
+   "cosmeticsBySlot": true,
+   "craftInfo": null,
+   "currentLevel": 2,
+   "currentSeasonId": "",
+   "dlgProgress": {
+    "quest:welcome_home:talk": {}
+   },
+   "equipped": [
+    {
+     "ID": "5569685147977887082",
+     "color": 2141891242,
+     "colorTexture": "armor_torso_icon_05_channels",
+     "decalColor": 2141891242,
+     "equippedSlot": "chest",
+     "glowColor": 2141891242,
+     "itemClass": "Tunic",
+     "itemLevel": 1,
+     "levelRequirement": 0,
+     "materialVariations": [
+      5,
+      5
+     ],
+     "modelVariation": 1,
+     "name": "Plain Tunic",
+     "quality": 0,
+     "skin": "tunic_1",
+     "slotI": 3,
+     "slotJ": 0,
+     "textureVariation": "armor_torso_icon_05",
+     "upgrades": [
+      "baseArmor",
+      1.0
+     ],
+     "version": 8
+    },
+    {
+     "ID": "7570403775076630541",
+     "color": 2141891242,
+     "colorTexture": "armor_pants_icon_05_channels",
+     "decalColor": 2141891242,
+     "equippedSlot": "pants",
+     "glowColor": 2141891242,
+     "itemClass": "Pants",
+     "itemLevel": 1,
+     "levelRequirement": 0,
+     "materialVariations": [
+      5
+     ],
+     "modelVariation": 1,
+     "name": "Stock Pants",
+     "quality": 0,
+     "skin": "pants_1",
+     "slotI": 3,
+     "slotJ": 0,
+     "textureVariation": "armor_pants_icon_05",
+     "upgrades": [
+      "baseArmor",
+      1.0
+     ],
+     "version": 8
+    },
+    {
+     "ID": "543114832566993023",
+     "color": 2141891242,
+     "colorTexture": "white",
+     "decalColor": 2141891242,
+     "equippedSlot": "main_hand",
+     "glowColor": 2141891242,
+     "itemClass": "Staff",
+     "itemLevel": 1,
+     "levelRequirement": 0,
+     "modelVariation": 7,
+     "name": "Willow Branch",
+     "quality": 0,
+     "skin": "staff_7",
+     "slotI": 0,
+     "slotJ": 0,
+     "textureVariation": "staff_icon_07",
+     "upgrades": [
+      "minDamage",
+      4.14,
+      "maxDamage",
+      6.21
+     ],
+     "version": 8
+    }
+   ],
+   "fusionSetup": null,
+   "goldWalletID": "main",
+   "handle": "MageFemale",
+   "heroCreationDateEpoch": 20795,
+   "heroOffersState": {
+    "HeroProgress10_1": {
+     "duration_minutes": 2880,
+     "endTime": 0,
+     "generators": [
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      }
+     ],
+     "startTime": 0,
+     "state": 0,
+     "value_pack": {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    },
+    "HeroProgress10_2": {
+     "duration_minutes": 2880,
+     "endTime": 0,
+     "generators": [
+      {
+       "items": null
+      }
+     ],
+     "startTime": 0,
+     "state": 0,
+     "value_pack": {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    },
+    "HeroProgress15_1": {
+     "duration_minutes": 2880,
+     "endTime": 0,
+     "generators": [
+      {
+       "items": null
+      }
+     ],
+     "startTime": 0,
+     "state": 0,
+     "value_pack": {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    },
+    "HeroProgress15_2": {
+     "duration_minutes": 2880,
+     "endTime": 0,
+     "generators": [
+      {
+       "items": null
+      }
+     ],
+     "startTime": 0,
+     "state": 0,
+     "value_pack": {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    },
+    "HeroProgress20_1": {
+     "duration_minutes": 2880,
+     "endTime": 0,
+     "startTime": 0,
+     "state": 0,
+     "value_pack": {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    },
+    "HeroProgress20_2": {
+     "duration_minutes": 2880,
+     "endTime": 0,
+     "generators": [
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      }
+     ],
+     "startTime": 0,
+     "state": 0,
+     "value_pack": {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    },
+    "HeroProgress25_1": {
+     "duration_minutes": 2880,
+     "endTime": 0,
+     "generators": [
+      {
+       "items": null
+      }
+     ],
+     "startTime": 0,
+     "state": 0,
+     "value_pack": {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    },
+    "HeroProgress25_2": {
+     "duration_minutes": 2880,
+     "endTime": 0,
+     "generators": [
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      }
+     ],
+     "startTime": 0,
+     "state": 0,
+     "value_pack": {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    },
+    "HeroProgress25_3": {
+     "duration_minutes": 2880,
+     "endTime": 0,
+     "startTime": 0,
+     "state": 0,
+     "value_pack": {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    },
+    "HeroProgress30_1": {
+     "duration_minutes": 2880,
+     "endTime": 0,
+     "generators": [
+      {
+       "items": null
+      }
+     ],
+     "startTime": 0,
+     "state": 0,
+     "value_pack": {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    },
+    "HeroProgress30_2": {
+     "duration_minutes": 2880,
+     "endTime": 0,
+     "generators": [
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      }
+     ],
+     "startTime": 0,
+     "state": 0,
+     "value_pack": {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    },
+    "HeroProgress35_1": {
+     "duration_minutes": 2880,
+     "endTime": 0,
+     "startTime": 0,
+     "state": 0,
+     "value_pack": {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    },
+    "HeroProgress35_2": {
+     "duration_minutes": 2880,
+     "endTime": 0,
+     "generators": [
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      }
+     ],
+     "startTime": 0,
+     "state": 0,
+     "value_pack": {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    },
+    "HeroProgress40_1": {
+     "duration_minutes": 2880,
+     "endTime": 0,
+     "generators": [
+      {
+       "items": null
+      }
+     ],
+     "startTime": 0,
+     "state": 0,
+     "value_pack": {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    },
+    "HeroProgress40_2": {
+     "duration_minutes": 2880,
+     "endTime": 0,
+     "generators": [
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      }
+     ],
+     "startTime": 0,
+     "state": 0,
+     "value_pack": {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    },
+    "HeroProgress45_1": {
+     "duration_minutes": 2880,
+     "endTime": 0,
+     "startTime": 0,
+     "state": 0,
+     "value_pack": {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    },
+    "HeroProgress45_2": {
+     "duration_minutes": 2880,
+     "endTime": 0,
+     "startTime": 0,
+     "state": 0,
+     "value_pack": {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    },
+    "HeroProgress50_1": {
+     "duration_minutes": 2880,
+     "endTime": 0,
+     "generators": [
+      {
+       "items": null
+      }
+     ],
+     "startTime": 0,
+     "state": 0,
+     "value_pack": {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    },
+    "HeroProgress50_2": {
+     "duration_minutes": 2880,
+     "endTime": 0,
+     "startTime": 0,
+     "state": 0,
+     "value_pack": {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    },
+    "HeroProgress55_1": {
+     "duration_minutes": 2880,
+     "endTime": 0,
+     "generators": [
+      {
+       "items": null
+      }
+     ],
+     "startTime": 0,
+     "state": 0,
+     "value_pack": {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    },
+    "HeroProgress55_2": {
+     "duration_minutes": 2880,
+     "endTime": 0,
+     "generators": [
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      }
+     ],
+     "startTime": 0,
+     "state": 0,
+     "value_pack": {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    },
+    "HeroProgress5_Starter": {
+     "duration_minutes": 2880,
+     "endTime": 0,
+     "generators": [
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      },
+      {
+       "items": null
+      }
+     ],
+     "startTime": 0,
+     "state": 0,
+     "value_pack": {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    },
+    "HeroProgress60_1": {
+     "duration_minutes": 2880,
+     "endTime": 0,
+     "generators": [
+      {
+       "items": null
+      }
+     ],
+     "startTime": 0,
+     "state": 0,
+     "value_pack": {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    },
+    "HeroProgress60_2": {
+     "duration_minutes": 2880,
+     "endTime": 0,
+     "generators": [
+      {
+       "items": null
+      }
+     ],
+     "startTime": 0,
+     "state": 0,
+     "value_pack": {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    },
+    "HeroProgress65_1": {
+     "duration_minutes": 2880,
+     "endTime": 0,
+     "generators": [
+      {
+       "items": null
+      }
+     ],
+     "startTime": 0,
+     "state": 0,
+     "value_pack": {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    },
+    "HeroProgress65_2": {
+     "duration_minutes": 2880,
+     "endTime": 0,
+     "startTime": 0,
+     "state": 0,
+     "value_pack": {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    },
+    "HeroProgress70_1": {
+     "duration_minutes": 2880,
+     "endTime": 0,
+     "startTime": 0,
+     "state": 0,
+     "value_pack": {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    },
+    "HeroProgress70_2": {
+     "duration_minutes": 2880,
+     "endTime": 0,
+     "startTime": 0,
+     "state": 0,
+     "value_pack": {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    },
+    "HeroProgress70_3": {
+     "duration_minutes": 2880,
+     "endTime": 0,
+     "startTime": 0,
+     "state": 0,
+     "value_pack": {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    }
+   },
+   "hero_id": "HERO-2599354E-2F2D6F4F-F956EE29-09571501C2321040A9FFF64CB79FA4CC",
+   "heroicSurvivalArenaProgress": null,
+   "inventory": [
+    {
+     "ID": "8570060277028576730",
+     "color": -1,
+     "colorTexture": "empty",
+     "decalColor": -1,
+     "description": "Apples regenerate the life of your hero and companions over time. Use by clicking the apple icon on the screen during combat.",
+     "fixedPrice": 10,
+     "glowColor": -14631937,
+     "glowTexture": "GlowSquare",
+     "itemClass": "Food",
+     "itemLevel": 1,
+     "levelRequirement": 1,
+     "metaConsumable": true,
+     "metaEffects": [
+      {
+       "amount": 5.0,
+       "duration": 10,
+       "effect": "AddHealthRegen",
+       "name": "Heals your hero and allies over time."
+      }
+     ],
+     "metaItemSource": "apple",
+     "modelVariation": 1,
+     "name": "Apple",
+     "quality": 1,
+     "quantity": 6,
+     "slotI": 0,
+     "slotJ": 0,
+     "subtitle": "Food",
+     "textureVariation": "apple",
+     "upgrades": [],
+     "useVerb": "Eat",
+     "version": 8
+    },
+    {
+     "ID": "9029837263912710193",
+     "gemstone": {
+      "type": "amethyst"
+     },
+     "itemLevel": 1,
+     "slotI": 0,
+     "slotJ": 1
+    },
+    {
+     "ID": "4672802473079417799",
+     "ci": [
+      20795,
+      50,
+      31,
+      8,
+      0.0
+     ],
+     "color": -10184326,
+     "colorTexture": "",
+     "decalColor": 1080334714,
+     "description": "[[Quest reward from '{QUEST}'||Welcome Home]]",
+     "glowColor": -13048573,
+     "itemClass": "Staff",
+     "itemLevel": 2,
+     "levelRequirement": 0,
+     "modelVariation": 1,
+     "name": "Alarion's Staff",
+     "quality": 1,
+     "seed": -571767351,
+     "skin": "staff_5",
+     "slotI": 0,
+     "slotJ": 2,
+     "target_quest_id": "wield_your_weapon",
+     "textureVariation": "",
+     "upgrades": [
+      "maxDamage",
+      26.1384,
+      "minDamage",
+      17.4256,
+      "experience",
+      3.4084
+     ],
+     "version": 8
+    }
+   ],
+   "inventoryRows": 2,
+   "lastStoreGearRefreshDoneTimestamp": "0",
+   "lastStoreGearRefreshTimerNotStarted": true,
+   "legendarySurvivalArenaProgress": null,
+   "level": 2,
+   "levelProgress": {
+    "L1": [
+     1,
+     0,
+     0
+    ],
+    "L2": [
+     0,
+     0,
+     0
+    ]
+   },
+   "levelStarted": {
+    "L1": 1,
+    "L2": 1
+   },
+   "lootUpgradeDice": {
+    "e": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "h": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "nRolls": 0,
+    "seed": -1960420773,
+    "version": 1
+   },
+   "masterCraftDice": {
+    "e": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "h": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "nRolls": 0,
+    "seed": -1023819607,
+    "version": 1
+   },
+   "minionSlotLocked": [
+    false,
+    true,
+    true
+   ],
+   "name": "Elek",
+   "newAbilities": null,
+   "normalSurvivalArenaProgress": null,
+   "quests": {
+    "active": [
+     {
+      "id": "wield_your_weapon",
+      "state": {
+       "close_inv": 0,
+       "equip_weapon": 0,
+       "open_inv": 0
+      }
+     }
+    ],
+    "completed": {
+     "welcome_home": "1796719805",
+     "welcome_to_eternium": "1796719720"
+    }
+   },
+   "quickbar": [
+    {
+     "ability": "firebolt",
+     "locked": false,
+     "type": "attack"
+    },
+    {
+     "ability": "",
+     "locked": true,
+     "type": "attack"
+    },
+    {
+     "ability": "immolate",
+     "locked": false,
+     "type": "utility"
+    },
+    {
+     "ability": "",
+     "locked": true,
+     "type": "utility"
+    },
+    {
+     "ability": "",
+     "locked": true,
+     "type": "utility"
+    },
+    {
+     "ability": "",
+     "locked": false,
+     "type": "passive"
+    },
+    {
+     "ability": "",
+     "locked": true,
+     "type": "passive"
+    },
+    {
+     "ability": "",
+     "locked": true,
+     "type": "passive"
+    }
+   ],
+   "rescuedMinions": null,
+   "saveCounter": 0,
+   "seedMap": null,
+   "selectedPlayerNameID": "",
+   "stashID": "main",
+   "storeOffer": [
+    {
+     "ID": "1348377321471309763",
+     "ci": [
+      20795,
+      50,
+      31,
+      6,
+      0.0
+     ],
+     "color": -16765608,
+     "colorTexture": "",
+     "decalColor": 1073753432,
+     "glowColor": -13048573,
+     "itemClass": "Axe",
+     "itemLevel": 3,
+     "levelRequirement": 1,
+     "modelVariation": 1,
+     "name": "Spiked Axe",
+     "quality": 1,
+     "seed": 541863215,
+     "skin": "axe_4",
+     "slotI": 0,
+     "slotJ": 0,
+     "textureVariation": "",
+     "upgrades": [
+      "maxDamage",
+      40.0089,
+      "minDamage",
+      22.0739,
+      "deflectRating",
+      5.8284
+     ],
+     "version": 8
+    },
+    {
+     "ID": "1642503170602555014",
+     "ci": [
+      20795,
+      50,
+      31,
+      6,
+      0.0
+     ],
+     "color": -10061158,
+     "colorTexture": "",
+     "decalColor": -8032938,
+     "glowColor": -9085870,
+     "itemClass": "Shoulder Pads",
+     "itemLevel": 2,
+     "levelRequirement": 1,
+     "modelVariation": 1,
+     "name": "Shoulder Pads",
+     "quality": 0,
+     "seed": -985104414,
+     "skin": "shoulder_pads_5",
+     "slotI": 0,
+     "slotJ": 0,
+     "textureVariation": "",
+     "upgrades": [
+      "baseArmor",
+      4.5459
+     ],
+     "version": 8
+    },
+    {
+     "ID": "3624733513594909435",
+     "ci": [
+      20795,
+      50,
+      31,
+      6,
+      0.0
+     ],
+     "color": -8032938,
+     "colorTexture": "",
+     "decalColor": -8032938,
+     "glowColor": -9085870,
+     "itemClass": "light_belt",
+     "itemLevel": 5,
+     "levelRequirement": 1,
+     "modelVariation": 1,
+     "name": "Light Belt",
+     "quality": 0,
+     "seed": -708013550,
+     "skin": "belt_1",
+     "slotI": 0,
+     "slotJ": 0,
+     "textureVariation": "",
+     "upgrades": [
+      "baseArmor",
+      18.0672
+     ],
+     "version": 8
+    },
+    {
+     "ID": "2181513670297387042",
+     "ci": [
+      20795,
+      50,
+      31,
+      6,
+      0.0
+     ],
+     "color": -7700120,
+     "colorTexture": "",
+     "decalColor": -7700120,
+     "glowColor": -9085870,
+     "itemClass": "Tome",
+     "itemLevel": 1,
+     "levelRequirement": 1,
+     "modelVariation": 1,
+     "name": "Tome",
+     "quality": 0,
+     "seed": 1036216141,
+     "skin": "tome_5",
+     "slotI": 0,
+     "slotJ": 0,
+     "textureVariation": "",
+     "upgrades": [
+      "maxDamage",
+      1.6616,
+      "minDamage",
+      1.1078
+     ],
+     "version": 8
+    },
+    {
+     "ID": "7256800976174776681",
+     "ci": [
+      20795,
+      50,
+      31,
+      6,
+      0.0
+     ],
+     "color": -9729115,
+     "colorTexture": "",
+     "decalColor": -7700120,
+     "glowColor": -9085870,
+     "itemClass": "Robe",
+     "itemLevel": 3,
+     "levelRequirement": 1,
+     "modelVariation": 1,
+     "name": "Robe",
+     "quality": 0,
+     "seed": -186525856,
+     "skin": "robe_6",
+     "slotI": 0,
+     "slotJ": 0,
+     "textureVariation": "",
+     "upgrades": [
+      "baseArmor",
+      9.9344
+     ],
+     "version": 8
+    },
+    {
+     "ID": "162999102838781611",
+     "ci": [
+      20795,
+      50,
+      31,
+      6,
+      0.0
+     ],
+     "color": -9729115,
+     "colorTexture": "",
+     "decalColor": -9729115,
+     "discount": 0.2,
+     "glowColor": -9085870,
+     "itemClass": "light_bracer",
+     "itemLevel": 4,
+     "levelRequirement": 1,
+     "modelVariation": 1,
+     "name": "Light Bracer",
+     "quality": 0,
+     "seed": -673328991,
+     "skin": "bracer_3",
+     "slotI": 0,
+     "slotJ": 0,
+     "textureVariation": "",
+     "upgrades": [
+      "baseArmor",
+      5.9463
+     ],
+     "version": 8
+    },
+    {
+     "ID": "2393688840107868760",
+     "ci": [
+      20795,
+      50,
+      31,
+      6,
+      0.0
+     ],
+     "color": -7700120,
+     "colorTexture": "",
+     "decalColor": -9141393,
+     "glowColor": -9085870,
+     "itemClass": "light_belt",
+     "itemLevel": 4,
+     "levelRequirement": 1,
+     "modelVariation": 1,
+     "name": "Light Belt",
+     "quality": 0,
+     "seed": 205973230,
+     "skin": "belt_1",
+     "slotI": 0,
+     "slotJ": 0,
+     "textureVariation": "",
+     "upgrades": [
+      "baseArmor",
+      12.2018
+     ],
+     "version": 8
+    },
+    {
+     "ID": "7390001393702448457",
+     "ci": [
+      20795,
+      50,
+      31,
+      6,
+      0.0
+     ],
+     "color": -10061158,
+     "colorTexture": "",
+     "decalColor": -8032938,
+     "glowColor": -9085870,
+     "itemClass": "light_bracer",
+     "itemLevel": 5,
+     "levelRequirement": 1,
+     "modelVariation": 1,
+     "name": "Light Bracer",
+     "quality": 0,
+     "seed": 532234029,
+     "skin": "bracer_1",
+     "slotI": 0,
+     "slotJ": 0,
+     "textureVariation": "",
+     "upgrades": [
+      "baseArmor",
+      7.1076
+     ],
+     "version": 8
+    }
+   ],
+   "storeOfferRefreshCounter": 1,
+   "subclass": "",
+   "teams": [
+    {
+     "creatures": null,
+     "name": ""
+    }
+   ],
+   "transmuteSetup": null,
+   "trialMaxDifficultyCompleted": 0,
+   "trialRecordDifficultyCompleted": 0,
+   "trialRecordDifficultyUnlocked": 0,
+   "trialRecordSeasonId": "",
+   "trialSelLevel": -1,
+   "trialmaxDifficultyUnlocked": 1,
+   "wardrobePresets": null,
+   "xp": 31
+  }
+ },
+ "quests": {
+  "active": null,
+  "completed": null
+ },
+ "resources": {
+  "gems": 2,
+  "goldWallets": {
+   "main": {
+    "balance": 50151,
+    "received": 50151,
+    "spent": 0
+   }
+  },
+  "rmGems": 0,
+  "vault": {
+   "pending": null,
+   "purchases": null
+  }
+ },
+ "settings": {
+  "GPGStatus": 0,
+  "autoRetargetOnMove": true,
+  "camDist": 1.5,
+  "combatNums": true,
+  "cosmeticsBindingMode": "slot",
+  "craftingRememberLastPage": true,
+  "craftingReserveResources": false,
+  "disableBlood": false,
+  "disableVids": false,
+  "enableAbilitiesQueue": true,
+  "enableVSYNC": true,
+  "heroVerb": 0.5,
+  "heroVol": 0.7,
+  "impLim": 1.0,
+  "keyboard_shortcuts": [
+   {
+    "command": "active1",
+    "desc": "Use Hero Ability 1",
+    "key": 14
+   },
+   {
+    "command": "active2",
+    "desc": "Use Hero Ability 2",
+    "key": 15
+   },
+   {
+    "command": "active3",
+    "desc": "Use Hero Ability 3",
+    "key": 16
+   },
+   {
+    "command": "minion1",
+    "desc": "Use Companion Ability 1",
+    "key": 39
+   },
+   {
+    "command": "minion2",
+    "desc": "Use Companion Ability 2",
+    "key": 45
+   },
+   {
+    "command": "minion3",
+    "desc": "Use Companion Ability 3",
+    "key": 27
+   },
+   {
+    "command": "trial_stats",
+    "desc": "Show Trial Stats",
+    "key": 53
+   },
+   {
+    "command": "town_portal",
+    "desc": "Use Town Portal",
+    "key": 42
+   },
+   {
+    "command": "Potion",
+    "desc": "Use Health Potion",
+    "key": 49
+   },
+   {
+    "command": "Food",
+    "desc": "Eat Apple",
+    "key": 50
+   },
+   {
+    "command": "quest_page",
+    "desc": "Quests",
+    "key": 32
+   },
+   {
+    "command": "settings_page",
+    "desc": "Settings",
+    "key": 58
+   },
+   {
+    "command": "inventory_page",
+    "desc": "Inventory",
+    "key": 31
+   },
+   {
+    "command": "menu",
+    "desc": "Toggle Map",
+    "key": 2
+   }
+  ],
+  "limitFPS": false,
+  "multicore": true,
+  "musicON": true,
+  "musicVol": 0.7,
+  "openAL": false,
+  "playmode": "story",
+  "pulsatingItems": true,
+  "resumeAttackAfterMoving": true,
+  "salvageOnTap": false,
+  "sellOnTap": false,
+  "sfxON": true,
+  "sfxVol": 0.7,
+  "showQHArrows": true,
+  "showXP": true,
+  "startAutoAttackAfterCasting": true,
+  "useUISafeSpace": true,
+  "version": 6,
+  "weather": true
+ },
+ "userdata": {
+  "AdID_Hash": "05929E404F7D5EED582457734F9006F44CF209D7",
+  "GPGSignInDeclined": false,
+  "IGNHammerOffered": false,
+  "UUID": "MMID-F17441A8-B0A4BD12-9ACD3EFF-27CCC7E12FEB7881F739614B1855BD02",
+  "achievements": {
+   "24 seconds_1": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   },
+   "24 seconds_2": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   },
+   "24 seconds_3": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   },
+   "50 DKP_1": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   },
+   "50 DKP_2": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   },
+   "50 DKP_3": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   },
+   "C-c-c-combo!_1": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   },
+   "C-c-c-combo!_2": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   },
+   "C-c-c-combo!_3": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   },
+   "Destroyer_1": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   },
+   "Destroyer_2": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   },
+   "Destroyer_3": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   },
+   "Firestarter_1": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   },
+   "Firestarter_2": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   },
+   "Firestarter_3": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   },
+   "Magroth who?_1": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   },
+   "Magroth who?_2": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   },
+   "Magroth who?_3": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   },
+   "Osteologist_1": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   },
+   "Osteologist_2": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   },
+   "Osteologist_3": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   },
+   "Speed Run_1": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   },
+   "Speed Run_2": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   },
+   "Speed Run_3": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   },
+   "Terrible Damage_1": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   },
+   "Terrible Damage_2": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   },
+   "Terrible Damage_3": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   },
+   "Tesla_1": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   },
+   "Tesla_2": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   },
+   "Tesla_3": {
+    "maxProgress": 0,
+    "reportedToGameService": false,
+    "status": 0
+   }
+  },
+  "authenticationMethods": null,
+  "breakTime": 0,
+  "champTempering": false,
+  "champXPWallets": {
+   "main": {
+    "championLevel": 0,
+    "championXP": "0"
+   }
+  },
+  "cheatFlags": null,
+  "cheaterTimestamp": 0,
+  "cheaterVersion": "",
+  "classLock": {
+   "grandfathered": [
+    "mage"
+   ],
+   "known": [
+    "mage"
+   ],
+   "migrated": true,
+   "reached70": [],
+   "released": []
+  },
+  "clientVersion": "1.50.31",
+  "cosmeticEffects": null,
+  "cosmeticEffectsSeen": [],
+  "cosmeticPoints": 0,
+  "crafting": {
+   "craftDiscoveries": null,
+   "craftMasteryLevel": 1,
+   "craftMasteryXP": "0",
+   "lastStoreRefreshDoneTimestamp": "1796719883",
+   "lastStoreRefreshTimerNotStarted": false,
+   "store": [
+    {
+     "id": "encrypted_shield",
+     "priceGems": 0,
+     "priceGold": 50000
+    },
+    {
+     "id": "bombardment",
+     "priceGems": 250,
+     "priceGold": 0
+    },
+    {
+     "id": "r_rage",
+     "priceGems": 250,
+     "priceGold": 0
+    },
+    {
+     "id": "assault_boots",
+     "priceGems": 250,
+     "priceGold": 0
+    },
+    {
+     "id": "havoc_shoulders",
+     "priceGems": 250,
+     "priceGold": 0
+    },
+    {
+     "id": "titan_grasp",
+     "priceGems": 500,
+     "priceGold": 0
+    },
+    {
+     "id": "arcanist_pants",
+     "priceGems": 250,
+     "priceGold": 0
+    },
+    {
+     "id": "defender_pads",
+     "priceGems": 250,
+     "priceGold": 0
+    },
+    {
+     "id": "arcanist_robe",
+     "priceGems": 250,
+     "priceGold": 0
+    }
+   ],
+   "unlockedRecipes": null
+  },
+  "creationDate": 0,
+  "creatorCode": "",
+  "crtHeroID": "HERO-2599354E-2F2D6F4F-F956EE29-09571501C2321040A9FFF64CB79FA4CC",
+  "dailyAdsViewed": 0,
+  "dailyRewCollHist": null,
+  "dailyStats": null,
+  "eventState": {
+   "gone_rogue_46": {
+    "bankGems": 0,
+    "bankGemsTotalEarned": 0,
+    "bankGold": 0,
+    "bankGoldTotalEarned": 0,
+    "creationTime": 1796719566463,
+    "echoes_of_the_past": {
+     "current_encounter_idx": 0,
+     "num_ability_upgrade_tokens": 0
+    },
+    "entranceFeePaid": false,
+    "ephemeralCraftingSignaled": false,
+    "eventPassBought": false,
+    "eventPassPlusBought": false,
+    "goneRogue": {
+     "abilities_ready_to_upgrade": [],
+     "crashRestoreCount": 0,
+     "currentMap": 0,
+     "difficulty": {
+      "highestCorruptionWon": -1,
+      "rewards": {
+       "elitePerks": false,
+       "rogueChest": false,
+       "rogueCrate": false,
+       "scroll": false,
+       "scroll2": false
+      },
+      "settings": {
+       "enemyDamage": {
+        "level": 0
+       },
+       "enemyHealth": {
+        "level": 0
+       },
+       "increaseElite": {
+        "level": 0
+       },
+       "reduceLootLevel": {
+        "level": 0
+       },
+       "reduceLootQuality": {
+        "level": 0
+       },
+       "reducedEsscence": {
+        "level": 0
+       },
+       "reducedGold": {
+        "level": 0
+       },
+       "reducedHealing": {
+        "level": 0
+       }
+      }
+     },
+     "heroDeathCounter": 0,
+     "hero_blessings": [],
+     "lastPlayedMapIndex": 0,
+     "lastPlayedMapName": "",
+     "lastPlayedNodeId": "",
+     "maps": [
+      {
+       "nodes": {}
+      },
+      {
+       "nodes": {}
+      },
+      {
+       "nodes": {}
+      }
+     ],
+     "metaProgression": {
+      "metaPoints": 0,
+      "settings": {
+       "betterChests": {
+        "level": 0
+       },
+       "betterResurrect": {
+        "level": 0
+       },
+       "fireMastery": {
+        "level": 0
+       },
+       "frostMastery": {
+        "level": 0
+       },
+       "healthRecover": {
+        "level": 0
+       },
+       "keepGold": {
+        "level": 0
+       },
+       "moveSpeed": {
+        "level": 0
+       },
+       "natureMastery": {
+        "level": 0
+       },
+       "roomSpy": {
+        "level": 0
+       },
+       "secondaryAttackSlot": {
+        "level": 0
+       },
+       "shrineExtraChoice": {
+        "level": 0
+       },
+       "skillExtraRank": {
+        "level": 0
+       },
+       "skillsSpecialization": {
+        "level": 0
+       },
+       "staffLevel": {
+        "level": 0
+       },
+       "startApples": {
+        "level": 0
+       },
+       "startEssence": {
+        "level": 0
+       },
+       "startGear": {
+        "level": 0
+       },
+       "startJewelry": {
+        "level": 0
+       },
+       "torment": {
+        "level": 0
+       },
+       "vendorElixir": {
+        "level": 0
+       },
+       "vendorGear1": {
+        "level": 0
+       },
+       "vendorGear2": {
+        "level": 0
+       },
+       "vendorGear3": {
+        "level": 0
+       },
+       "vendorHammer": {
+        "level": 0
+       },
+       "vendorSkill": {
+        "level": 0
+       },
+       "weaponsQuality": {
+        "level": 0
+       }
+      }
+     },
+     "num_ability_upgrade_tokens": 0,
+     "onMapProgress": false,
+     "onPortalOpen": false,
+     "playingLevel": 0,
+     "presentationPopupShown": false,
+     "restoredLevelFromCrash": false,
+     "rogueRunNumber": 0,
+     "spiritstonesDropped": [],
+     "stats": {
+      "apples": 0,
+      "bossesKilled": 0,
+      "cdPotions": 0,
+      "chests": 0,
+      "createdAt": 0,
+      "damageDealt": 0,
+      "echodust": 0,
+      "enemiesKilled": 0,
+      "essence": 0,
+      "gold": 0,
+      "hpPotions": 0,
+      "levels": 0,
+      "shrines": 0,
+      "spiritstones": 0,
+      "time": 0
+     },
+     "usedScrollResurect": false
+    },
+    "landingPages_state": {
+     "popup_state": []
+    },
+    "maxTrialLevelReached": 0,
+    "metrics": {
+     "gemsBalance": 100,
+     "gemsPurchased": 0,
+     "gemsReceived": 0,
+     "gemsSpent": 0,
+     "rmSpent": 0,
+     "timePlayedMS": 0
+    },
+    "milestoneRerollDate": 0,
+    "milestone_state": [
+     {
+      "crtValue": 0,
+      "shuffleIndex": 0,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 1,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 2,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 3,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 4,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 5,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 6,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 7,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 8,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 9,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 10,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 11,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 12,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 13,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 14,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 15,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 16,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 17,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 18,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 19,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 20,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 21,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 22,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 23,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 24,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 25,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 26,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 27,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 28,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 29,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 30,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 31,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 32,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 33,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 34,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 35,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 36,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 37,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 38,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 39,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 40,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 41,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 42,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 43,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 44,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 45,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 46,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 47,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 48,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 49,
+      "state": 7
+     }
+    ],
+    "milestone_type_state": [
+     {
+      "dateStarted": 0,
+      "type": "daily"
+     },
+     {
+      "dateStarted": 0,
+      "type": "season"
+     },
+     {
+      "dateStarted": 0,
+      "indexLastMilestone": -1,
+      "slots": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14
+      ],
+      "type": "event"
+     },
+     {
+      "dateStarted": 0,
+      "type": "rank"
+     },
+     {
+      "dateStarted": 0,
+      "type": "general"
+     }
+    ],
+    "milestonesShuffleSeed": 1641531977,
+    "onFinishedCalled": false,
+    "seasonLevel": 1,
+    "seasonXP": 0,
+    "sentToLbSeasonLevelByHero": null,
+    "sentToLbSeasonScoreByHero": null,
+    "slm_state": null,
+    "status": 1,
+    "trialsTopScoreByHero": null,
+    "value_packs_state": null
+   },
+   "season_of_the_apex_conqueror": {
+    "bankGems": 0,
+    "bankGemsTotalEarned": 0,
+    "bankGold": 0,
+    "bankGoldTotalEarned": 0,
+    "creationTime": 1796719566476,
+    "echoes_of_the_past": {
+     "current_encounter_idx": 0,
+     "num_ability_upgrade_tokens": 0
+    },
+    "enableCrafting": false,
+    "enableMedals": false,
+    "entranceFeePaid": false,
+    "eventPassBought": false,
+    "eventPassPlusBought": false,
+    "landingPages_state": {
+     "popup_state": [
+      {
+       "id": "tier_offer",
+       "last": 0,
+       "week": 0
+      },
+      {
+       "id": "buy_season",
+       "last": 0,
+       "week": 0
+      },
+      {
+       "id": "buy_season_missing",
+       "last": 0,
+       "week": 0
+      }
+     ]
+    },
+    "maxTrialLevelReached": 0,
+    "metrics": {
+     "gemsBalance": 100,
+     "gemsPurchased": 0,
+     "gemsReceived": 0,
+     "gemsSpent": 0,
+     "rmSpent": 0,
+     "timePlayedMS": 0
+    },
+    "milestoneRerollDate": 0,
+    "milestone_state": [
+     {
+      "crtValue": 0,
+      "shuffleIndex": 24,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 15,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 30,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 48,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 5,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 52,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 27,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 38,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 28,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 18,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 25,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 13,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 1,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 20,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 50,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 7,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 42,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 3,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 12,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 14,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 16,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 36,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 51,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 32,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 34,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 4,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 6,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 26,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 33,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 17,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 41,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 21,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 8,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 49,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 47,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 35,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 19,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 9,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 39,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 0,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 37,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 10,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 29,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 31,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 43,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 45,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 23,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 53,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 54,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 46,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 40,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 44,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 11,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 22,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 2,
+      "state": 7
+     }
+    ],
+    "milestone_type_state": [
+     {
+      "dateStarted": 1796719566572,
+      "indexLastMilestone": 4,
+      "slots": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "type": "daily"
+     },
+     {
+      "dateStarted": 1796719566572,
+      "indexLastMilestone": 31,
+      "slots": [
+       0,
+       9,
+       10,
+       11,
+       22,
+       23,
+       29,
+       31
+      ],
+      "type": "season"
+     },
+     {
+      "dateStarted": 0,
+      "type": "event"
+     },
+     {
+      "dateStarted": 0,
+      "type": "rank"
+     },
+     {
+      "dateStarted": 0,
+      "type": "general"
+     }
+    ],
+    "milestonesShuffleSeed": -885219374,
+    "onFinishedCalled": false,
+    "seasonLevel": 1,
+    "seasonXP": 0,
+    "sentToLbSeasonLevelByHero": null,
+    "sentToLbSeasonScoreByHero": null,
+    "slm_state": {
+     "level1": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level10": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level11": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level12": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level13": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level14": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level15": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level16": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level17": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level18": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level19": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level2": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level20": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level21": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level22": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level23": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level24": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level25": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level26": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level27": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level28": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level29": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level3": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level30": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level31": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level32": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level33": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level34": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level35": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level36": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level37": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level38": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level39": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level4": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level40": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level41": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level42": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level43": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level44": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level45": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level46": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level47": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level48": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level49": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level5": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level50": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level51": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level52": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level53": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level54": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level55": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level56": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level57": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level58": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level59": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level6": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level60": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level61": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level62": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level63": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level7": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level8": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     },
+     "level9": {
+      "freeCollected": false,
+      "premiumCollected": false,
+      "premiumPlusCollected": false
+     }
+    },
+    "status": 1,
+    "trialsTopScoreByHero": null,
+    "value_packs_state": null
+   },
+   "war_supplies_2026_12_07": {
+    "bankGems": 0,
+    "bankGemsTotalEarned": 0,
+    "bankGold": 0,
+    "bankGoldTotalEarned": 0,
+    "creationTime": 1796719566460,
+    "echoes_of_the_past": {
+     "current_encounter_idx": 0,
+     "num_ability_upgrade_tokens": 0
+    },
+    "enableCrafting": false,
+    "enableMedals": false,
+    "entranceFeePaid": false,
+    "eventPassBought": false,
+    "eventPassPlusBought": false,
+    "landingPages_state": {
+     "popup_state": []
+    },
+    "maxTrialLevelReached": 0,
+    "metrics": {
+     "gemsBalance": 100,
+     "gemsPurchased": 0,
+     "gemsReceived": 2,
+     "gemsSpent": 100,
+     "rmSpent": 0,
+     "timePlayedMS": 0
+    },
+    "milestoneRerollDate": 0,
+    "milestone_state": [
+     {
+      "crtValue": 1,
+      "shuffleIndex": 0,
+      "state": 7
+     },
+     {
+      "crtValue": 1,
+      "shuffleIndex": 1,
+      "state": 7
+     },
+     {
+      "crtValue": 1,
+      "shuffleIndex": 2,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 3,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 4,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 5,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 6,
+      "state": 7
+     },
+     {
+      "crtValue": 0,
+      "shuffleIndex": 7,
+      "state": 7
+     }
+    ],
+    "milestone_type_state": [
+     {
+      "dateStarted": 0,
+      "type": "daily"
+     },
+     {
+      "dateStarted": 0,
+      "type": "season"
+     },
+     {
+      "dateStarted": 0,
+      "type": "event"
+     },
+     {
+      "dateStarted": 0,
+      "type": "rank"
+     },
+     {
+      "dateStarted": 0,
+      "type": "general"
+     }
+    ],
+    "milestonesShuffleSeed": -1180810331,
+    "onFinishedCalled": false,
+    "seasonLevel": 1,
+    "seasonXP": 0,
+    "sentToLbSeasonLevelByHero": null,
+    "sentToLbSeasonScoreByHero": null,
+    "slm_state": null,
+    "status": 1,
+    "trialsTopScoreByHero": null,
+    "value_packs_state": [
+     {
+      "bought": 0,
+      "lastSeen": 0
+     },
+     {
+      "bought": 0,
+      "lastSeen": 0
+     },
+     {
+      "bought": 0,
+      "lastSeen": 0
+     },
+     {
+      "bought": 0,
+      "lastSeen": 0
+     },
+     {
+      "bought": 0,
+      "lastSeen": 0
+     },
+     {
+      "bought": 0,
+      "lastSeen": 0
+     },
+     {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    ]
+   }
+  },
+  "eventTickets": null,
+  "firstPlayDay": 20795,
+  "firstPurchase": true,
+  "forceOnline": false,
+  "gameParams": {
+   "ads": {
+    "forceCrateDropWhenAdAvailable": true,
+    "mysteryCratesPerHour": 12,
+    "mysteryCratesUnlockLevel": 5,
+    "serveAdsToMonetizers": true
+   },
+   "economy": {
+    "abilityUpgradeGoldCost10": 5000,
+    "abilityUpgradeGoldCost2": 25,
+    "abilityUpgradeGoldCost3": 50,
+    "abilityUpgradeGoldCost4": 100,
+    "abilityUpgradeGoldCost5": 250,
+    "abilityUpgradeGoldCost6": 400,
+    "abilityUpgradeGoldCost7": 500,
+    "abilityUpgradeGoldCost8": 1000,
+    "abilityUpgradeGoldCost9": 2500,
+    "abilityUpgradeTimer10": 4320,
+    "abilityUpgradeTimer2": 10,
+    "abilityUpgradeTimer3": 15,
+    "abilityUpgradeTimer4": 30,
+    "abilityUpgradeTimer5": 90,
+    "abilityUpgradeTimer6": 180,
+    "abilityUpgradeTimer7": 360,
+    "abilityUpgradeTimer8": 1080,
+    "abilityUpgradeTimer9": 2160,
+    "activeSlotUnlockCost": 25,
+    "commonItemGoldCostPerItemLevel": 15,
+    "completionGemReward1": 1,
+    "completionGemReward2": 1,
+    "completionGemReward3": 2,
+    "completionGemReward4": 2,
+    "completionGemReward5": 4,
+    "craftMasteryMaxLevel": 50,
+    "deleteHeroCost": 50,
+    "epicItemGemCostPerItemLevel": 3,
+    "epicItemsPerHour": 0.2,
+    "gemsPerHour": 10,
+    "goldPerGem": 500,
+    "heroSlotUnlockCost1": 100,
+    "heroSlotUnlockCost2": 500,
+    "heroSlotUnlockCost3": 1000,
+    "heroicCompletionBonus": 0,
+    "inventoryExpandCost1": 50,
+    "inventoryExpandCost2": 200,
+    "inventoryExpandCost3": 800,
+    "legendaryCompletionBonus": 0,
+    "legendaryItemGemCostPerItemLevel": 5,
+    "legendaryItemsPerHour": 0.05,
+    "minionSlotUnlockCost1": 500,
+    "minionSlotUnlockCost2": 500,
+    "monsterGoldFromHPMult": 2,
+    "passiveSlotUnlockCost": 350,
+    "passiveSlotUnlockCost2": 750,
+    "rareItemGoldCostPerItemLevel": 60,
+    "recipeGemsCost": 200,
+    "recipeGoldCost": 50000,
+    "recipeStoreRefreshCost": 50,
+    "recipeStoreRefreshTimer": 10800,
+    "setItemsPerHour": 0.05,
+    "speedUpCost10": 3,
+    "speedUpCost1440": 240,
+    "speedUpCost20": 7,
+    "speedUpCost2880": 380,
+    "speedUpCost30": 10,
+    "speedUpCost5": 2,
+    "speedUpCost5760": 610,
+    "speedUpCost60": 20,
+    "speedUpCost7200": 730,
+    "startingGems": 100,
+    "startingGold": 0,
+    "storeFirstEpicLevel": 10,
+    "storeFirstRareLevel": 5,
+    "storeFirstUncommonLevel": 1,
+    "storeMaxEpicsCount": 4,
+    "storeMaxEpicsLevel": 30,
+    "storeMaxRaresCount": 4,
+    "storeMaxRaresLevel": 30,
+    "storeMaxUncommonsCount": 8,
+    "storeMaxUncommonsLevel": 8,
+    "transmuteGoldCostPerItemLevel": 10,
+    "transmuteTimeItemLevel10": 5,
+    "transmuteTimeItemLevel20": 30,
+    "transmuteTimeItemLevel30": 120,
+    "transmuteTimeItemLevel40": 360,
+    "transmuteTimeItemLevel50": 720,
+    "uncommonItemGoldCostPerItemLevel": 30,
+    "utilitySlotUnlockCost": 75,
+    "utilitySlotUnlockCost2": 450
+   },
+   "features": {
+    "enableReviveWithGems": true
+   },
+   "gamePlay": {
+    "directUAServerForward": false,
+    "enableLandingDailyRewards": false,
+    "enableSelectLeaderboard": true,
+    "useOldPowerupUpdate": false
+   },
+   "lockedChestChance": 0.2,
+   "lootTables": [
+    {
+     "ChanceToDrop": 0.001,
+     "Common": 0.9,
+     "Epic": 0.001,
+     "Gemstone": 0.01,
+     "ID": "NormalMonster0",
+     "Legendary": 0.0001,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 0.01,
+     "Sum": 1,
+     "Uncommon": 0.0989,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 0.003,
+     "Common": 0.9,
+     "Epic": 0.001,
+     "Gemstone": 0.02,
+     "ID": "NormalMonster1",
+     "Legendary": 0.0001,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 0.19,
+     "Sum": 1,
+     "Uncommon": 0.0989,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 0.025,
+     "Common": 0.7,
+     "Epic": 0.002,
+     "Gemstone": 0.05,
+     "ID": "EliteMonster0",
+     "Legendary": 0.0002,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 0.04,
+     "Sum": 1,
+     "Uncommon": 0.2978,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 0.1,
+     "Common": 0.6,
+     "Epic": 0.002,
+     "Gemstone": 0.1,
+     "ID": "EliteMonster1",
+     "Legendary": 0.0002,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 0.04,
+     "Sum": 1,
+     "Uncommon": 0.2978,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 1,
+     "Common": 0,
+     "Epic": 0.05,
+     "Gemstone": 1,
+     "ID": "Boss0",
+     "Legendary": 0.01,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 0.94,
+     "Sum": 1,
+     "Uncommon": 0,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 1,
+     "Common": 0,
+     "Epic": 0.08,
+     "Gemstone": 1,
+     "ID": "Boss1",
+     "Legendary": 0.02,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 0.9,
+     "Sum": 1,
+     "Uncommon": 0,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 1,
+     "Common": 0,
+     "Epic": 0.9,
+     "Gemstone": 1,
+     "ID": "DungeonBoss0",
+     "Legendary": 0.1,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 0,
+     "Sum": 1,
+     "Uncommon": 0,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 1,
+     "Common": 0,
+     "Epic": 0.8,
+     "Gemstone": 1,
+     "ID": "DungeonBoss1",
+     "Legendary": 0.2,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 0,
+     "Sum": 1,
+     "Uncommon": 0,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 1,
+     "Common": 0,
+     "Epic": 1,
+     "Gemstone": 0,
+     "ID": "EpicItem",
+     "Legendary": 0,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 0,
+     "Sum": 1,
+     "Uncommon": 0,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 1,
+     "Common": 0,
+     "Epic": 0,
+     "Gemstone": 0,
+     "ID": "RareItem",
+     "Legendary": 0,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 1,
+     "Sum": 1,
+     "Uncommon": 0,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 0.8,
+     "Common": 0.95,
+     "Epic": 0.0001,
+     "Gemstone": 0,
+     "ID": "CommonChest",
+     "Legendary": 0.0,
+     "MaxGold": 100,
+     "MinGold": 30,
+     "NumRolls": 1,
+     "Rare": 0.0009,
+     "Sum": 1,
+     "Uncommon": 0.049,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 1,
+     "Common": 1,
+     "Epic": 0,
+     "Gemstone": 0,
+     "ID": "OneCommonChest",
+     "Legendary": 0,
+     "MaxGold": 100,
+     "MinGold": 30,
+     "NumRolls": 1,
+     "Rare": 0,
+     "Sum": 1,
+     "Uncommon": 0,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 0.9,
+     "Common": 0.9,
+     "Epic": 0.0001,
+     "Gemstone": 0.05,
+     "ID": "SuperiorChest",
+     "Legendary": 0.0,
+     "MaxGold": 250,
+     "MinGold": 50,
+     "NumRolls": 1,
+     "Rare": 0.0009,
+     "Sum": 1,
+     "Uncommon": 0.099,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 0.95,
+     "Common": 0.9,
+     "Epic": 0.0001,
+     "Gemstone": 0.1,
+     "ID": "MagicChest",
+     "Legendary": 0.0,
+     "MaxGold": 250,
+     "MinGold": 50,
+     "NumRolls": 1,
+     "Rare": 0.0049,
+     "Sum": 1,
+     "Uncommon": 0.095,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 1,
+     "Common": 0,
+     "Epic": 0.009,
+     "Gemstone": 0.15,
+     "ID": "RareChest",
+     "Legendary": 0.001,
+     "MaxGold": 400,
+     "MinGold": 100,
+     "NumRolls": 1,
+     "Rare": 0.02,
+     "Sum": 1,
+     "Uncommon": 0.97,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 1,
+     "Common": 0,
+     "Epic": 0.008,
+     "Gemstone": 0.254,
+     "ID": "EpicChest",
+     "Legendary": 0.002,
+     "MaxGold": 1000,
+     "MinGold": 250,
+     "NumRolls": 1,
+     "Rare": 0.19,
+     "Sum": 1,
+     "Uncommon": 0.8,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 0.5,
+     "Common": 0,
+     "Epic": 0.4,
+     "Gemstone": 1,
+     "ID": "LockedChest",
+     "Legendary": 0.1,
+     "MaxGold": 900,
+     "MinGold": 100,
+     "NumRolls": 5,
+     "Rare": 0.5,
+     "Sum": 1,
+     "Uncommon": 0,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 1,
+     "Common": 0,
+     "Epic": 0.05,
+     "Gemstone": 0,
+     "ID": "LockedChest0",
+     "Legendary": 0.01,
+     "MaxGold": 500,
+     "MinGold": 250,
+     "NumRolls": 3,
+     "Rare": 0.3,
+     "Sum": 1,
+     "Uncommon": 0.64,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 1,
+     "Common": 0,
+     "Epic": 0.25,
+     "Gemstone": 0,
+     "ID": "LockedChest1",
+     "Legendary": 0.75,
+     "MaxGold": 2500,
+     "MinGold": 1500,
+     "NumRolls": 3,
+     "Rare": 0,
+     "Sum": 1,
+     "Uncommon": 0,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 1,
+     "Common": 0,
+     "Epic": 0.0099,
+     "Gemstone": 0,
+     "ID": "CommonItemRoll",
+     "Legendary": 0.0001,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 0.09,
+     "Sum": 1,
+     "Uncommon": 0.9,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 1,
+     "Common": 0,
+     "Epic": 0.04,
+     "Gemstone": 0,
+     "ID": "RareItemRoll",
+     "Legendary": 0.01,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 0.95,
+     "Sum": 1,
+     "Uncommon": 0,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 1,
+     "Common": 0,
+     "Epic": 0.97,
+     "Gemstone": 0,
+     "ID": "EpicItemRoll",
+     "Legendary": 0.03,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 0,
+     "Sum": 1,
+     "Uncommon": 0,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 1,
+     "Common": 0,
+     "Epic": 0,
+     "Gemstone": 0,
+     "ID": "NormalArena_W0_L0",
+     "Legendary": 0,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 0.1,
+     "Sum": 1,
+     "Uncommon": 0.9,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 1,
+     "Common": 0,
+     "Epic": 0,
+     "Gemstone": 0,
+     "ID": "NormalArena_W0_L1",
+     "Legendary": 0,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 0.8,
+     "Sum": 1,
+     "Uncommon": 0.2,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 1,
+     "Common": 0,
+     "Epic": 0.01,
+     "Gemstone": 0,
+     "ID": "NormalArena_W1_L0",
+     "Legendary": 0,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 0.99,
+     "Sum": 1,
+     "Uncommon": 0,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 1,
+     "Common": 0,
+     "Epic": 0.01,
+     "Gemstone": 0,
+     "ID": "NormalArena_W1_L1",
+     "Legendary": 0.001,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 0.989,
+     "Sum": 1,
+     "Uncommon": 0,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 1,
+     "Common": 0,
+     "Epic": 0,
+     "Gemstone": 0,
+     "ID": "HeroicArena_W0_L0",
+     "Legendary": 0,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 0.5,
+     "Sum": 1,
+     "Uncommon": 0.5,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 1,
+     "Common": 0,
+     "Epic": 0,
+     "Gemstone": 0,
+     "ID": "HeroicArena_W0_L1",
+     "Legendary": 0,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 1,
+     "Sum": 1,
+     "Uncommon": 0,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 1,
+     "Common": 0,
+     "Epic": 0.29,
+     "Gemstone": 0,
+     "ID": "HeroicArena_W1_L0",
+     "Legendary": 0.01,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 0.7,
+     "Sum": 1,
+     "Uncommon": 0,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 1,
+     "Common": 0,
+     "Epic": 0.28,
+     "Gemstone": 0,
+     "ID": "HeroicArena_W1_L1",
+     "Legendary": 0.02,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 0.7,
+     "Sum": 1,
+     "Uncommon": 0,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 1,
+     "Common": 0,
+     "Epic": 0,
+     "Gemstone": 0,
+     "ID": "LegendaryArena_W0_L0",
+     "Legendary": 0,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 0.5,
+     "Sum": 1,
+     "Uncommon": 0.5,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 1,
+     "Common": 0,
+     "Epic": 0,
+     "Gemstone": 0,
+     "ID": "LegendaryArena_W0_L1",
+     "Legendary": 0,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 1,
+     "Sum": 1,
+     "Uncommon": 0,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 1,
+     "Common": 0,
+     "Epic": 0.38,
+     "Gemstone": 0,
+     "ID": "LegendaryArena_W1_L0",
+     "Legendary": 0.02,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 0.6,
+     "Sum": 1,
+     "Uncommon": 0,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 1,
+     "Common": 0,
+     "Epic": 0.35,
+     "Gemstone": 0,
+     "ID": "LegendaryArena_W1_L1",
+     "Legendary": 0.05,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 0.6,
+     "Sum": 1,
+     "Uncommon": 0,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 0.01,
+     "Common": 0.8,
+     "Epic": 0.009,
+     "Gemstone": 0.01,
+     "ID": "TrialMonster0",
+     "Legendary": 0.001,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 0.01,
+     "Sum": 1,
+     "Uncommon": 0.18,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 0.02,
+     "Common": 0,
+     "Epic": 0.09,
+     "Gemstone": 0.02,
+     "ID": "TrialMonster1",
+     "Legendary": 0.01,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 0.9,
+     "Sum": 1,
+     "Uncommon": 0,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 0.1,
+     "Common": 0,
+     "Epic": 0.009,
+     "Gemstone": 0.05,
+     "ID": "TrialEliteMonster0",
+     "Legendary": 0.001,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 0.04,
+     "Sum": 1,
+     "Uncommon": 0.95,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 0.2,
+     "Common": 0,
+     "Epic": 0.4,
+     "Gemstone": 0.1,
+     "ID": "TrialEliteMonster1",
+     "Legendary": 0.1,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 0.5,
+     "Sum": 1,
+     "Uncommon": 0,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 1,
+     "Common": 0,
+     "Epic": 0.04,
+     "Gemstone": 0.2,
+     "ID": "TrialBoss0",
+     "Legendary": 0.01,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 0.95,
+     "Sum": 1,
+     "Uncommon": 0,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 1,
+     "Common": 0,
+     "Epic": 0.1,
+     "Gemstone": 0.4,
+     "ID": "TrialBoss1",
+     "Legendary": 0.9,
+     "MaxGold": 0,
+     "MinGold": 0,
+     "NumRolls": 1,
+     "Rare": 0,
+     "Sum": 1,
+     "Uncommon": 0,
+     "params": {}
+    },
+    {
+     "ChanceToDrop": 0.25,
+     "Common": 0.7,
+     "Epic": 0.0001,
+     "Gemstone": 0.02,
+     "ID": "Crate",
+     "Legendary": 0.0,
+     "MaxGold": 20,
+     "MinGold": 10,
+     "NumRolls": 1,
+     "Rare": 0.0009,
+     "Sum": 1,
+     "Uncommon": 0.299,
+     "params": {}
+    }
+   ],
+   "monsterDamageScale": [
+    [
+     1,
+     0.5
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     10,
+     7.5
+    ],
+    [
+     15,
+     15
+    ],
+    [
+     20,
+     25
+    ],
+    [
+     30,
+     45
+    ],
+    [
+     70,
+     150
+    ],
+    [
+     71,
+     225
+    ]
+   ],
+   "monsterHPScale": [
+    [
+     1,
+     0.15
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     10,
+     27
+    ],
+    [
+     14,
+     34
+    ],
+    [
+     18,
+     45
+    ],
+    [
+     22,
+     57
+    ],
+    [
+     70,
+     600
+    ],
+    [
+     71,
+     1000
+    ]
+   ],
+   "name": "default",
+   "numTrialDrops": [
+    [
+     1,
+     1
+    ],
+    [
+     10,
+     2
+    ],
+    [
+     50,
+     3
+    ],
+    [
+     100,
+     4
+    ],
+    [
+     1000,
+     5
+    ]
+   ],
+   "storyLevels": [
+    {
+     "level": 1,
+     "map": "L1"
+    },
+    {
+     "level": 2,
+     "map": "L2"
+    },
+    {
+     "level": 3,
+     "map": "L3"
+    },
+    {
+     "level": 4,
+     "map": "marcus_training"
+    },
+    {
+     "level": 5,
+     "map": "arena_simple"
+    },
+    {
+     "level": 0,
+     "map": "misty_island"
+    },
+    {
+     "level": 7,
+     "map": "graveyard"
+    },
+    {
+     "level": 0,
+     "map": "practice_room"
+    },
+    {
+     "level": 9,
+     "map": "L5"
+    },
+    {
+     "level": 11,
+     "map": "L6"
+    },
+    {
+     "level": 13,
+     "map": "anderhelm"
+    },
+    {
+     "level": 0,
+     "map": "survival2"
+    },
+    {
+     "level": 15,
+     "map": "L7"
+    },
+    {
+     "level": 17,
+     "map": "L8"
+    },
+    {
+     "level": 19,
+     "map": "hellgate_05"
+    },
+    {
+     "level": 20,
+     "map": "L10"
+    },
+    {
+     "level": 22,
+     "map": "a2l1"
+    },
+    {
+     "level": 24,
+     "map": "a2new1"
+    },
+    {
+     "level": 26,
+     "map": "a2l2"
+    },
+    {
+     "level": 27,
+     "map": "a2l3"
+    },
+    {
+     "level": 29,
+     "map": "levania"
+    },
+    {
+     "level": 31,
+     "map": "levania2"
+    },
+    {
+     "level": 33,
+     "map": "levanian_jungle"
+    },
+    {
+     "level": 35,
+     "map": "s2"
+    },
+    {
+     "level": 36,
+     "map": "a2river1"
+    },
+    {
+     "level": 37,
+     "map": "s1"
+    },
+    {
+     "level": 38,
+     "map": "s3"
+    },
+    {
+     "level": 39,
+     "map": "s4"
+    },
+    {
+     "level": 40,
+     "map": "alien_temple"
+    },
+    {
+     "level": 42,
+     "map": "a3l1"
+    },
+    {
+     "level": 44,
+     "map": "a3l2"
+    },
+    {
+     "level": 46,
+     "map": "a3l3"
+    },
+    {
+     "level": 48,
+     "map": "a3l4"
+    },
+    {
+     "level": 50,
+     "map": "a3l5"
+    },
+    {
+     "level": 52,
+     "map": "a3l6"
+    },
+    {
+     "level": 54,
+     "map": "a3l7"
+    },
+    {
+     "level": 55,
+     "map": "a3l8"
+    },
+    {
+     "level": 56,
+     "map": "a3l9"
+    },
+    {
+     "level": 58,
+     "map": "a3l10"
+    },
+    {
+     "level": 60,
+     "map": "a3l11"
+    },
+    {
+     "level": 61,
+     "map": "forest_gy"
+    },
+    {
+     "level": 62,
+     "map": "lost_realm"
+    },
+    {
+     "level": 63,
+     "map": "frozen_towers"
+    },
+    {
+     "level": 64,
+     "map": "g7_winter_castle"
+    },
+    {
+     "level": 65,
+     "map": "g3_mountain_side"
+    },
+    {
+     "level": 66,
+     "map": "g5_oasis_volcanos"
+    },
+    {
+     "level": 67,
+     "map": "haunted_fortress"
+    },
+    {
+     "level": 67,
+     "map": "desolation_desert"
+    },
+    {
+     "level": 68,
+     "map": "forgotten_islands"
+    },
+    {
+     "level": 68,
+     "map": "g6_underground_village"
+    },
+    {
+     "level": 69,
+     "map": "crystal_mountain"
+    },
+    {
+     "level": 69,
+     "map": "misty_forest"
+    },
+    {
+     "level": 70,
+     "map": "g8_citadel"
+    },
+    {
+     "level": 70,
+     "map": "dark_dominion"
+    },
+    {
+     "level": 70,
+     "map": "g9_underworld"
+    }
+   ],
+   "trialsConfig": {
+    "baseEpicChance": 0.01,
+    "baseLegendaryChance": 0.0025,
+    "dmgPerTrialLevel": 1.045,
+    "epicK": 20,
+    "epicTL0": 1,
+    "epicTL1": 85,
+    "hpPerTrialLevel": 1.1,
+    "improvedRollsK": 20,
+    "improvedRollsLevel": 90,
+    "legendaryK": 15,
+    "legendaryTL0": 1,
+    "legendaryTL1": 120,
+    "rareK": 4,
+    "rareTL0": 1,
+    "rareTL1": 10,
+    "xpPerTrialLevel": 1.05
+   },
+   "unlockLevels": {
+    "achievements": 5,
+    "calendar": 5,
+    "craft_tab": 6,
+    "daily_quest": 9,
+    "friends_tab": 7,
+    "gear_tab": 0,
+    "hero_tab": 0,
+    "invitation_code": 8,
+    "jewelcrafting_tab": 10,
+    "recruit_friends_message": 7,
+    "settings": 4,
+    "stash_tab": 4,
+    "store_tab": 5,
+    "story_difficulty_selector": 3,
+    "team_tab": 3
+   }
+  },
+  "gcPlayerAlias": "",
+  "gemsSpentMod10": null,
+  "glory": 0,
+  "goldSpentMod1000": null,
+  "googleCloudMigrated": false,
+  "hasGemsInventory": false,
+  "heroSlots": [
+   {
+    "hero_id": "HERO-2599354E-2F2D6F4F-F956EE29-09571501C2321040A9FFF64CB79FA4CC"
+   }
+  ],
+  "heroSlotsExtraUnLocked": 0,
+  "heroSlotsLocked": 3,
+  "inboxMessages": [
+   {
+    "_id": {
+     "$oid": "6b17c56448a7627482a54aeb"
+    },
+    "bannerURL": "http://makingfun.cachefly.net/eternium/prod/shrine_of_the_oracle_banner.jpg",
+    "from": "Making Fun, Inc.",
+    "message": "Discover Shrine of the Oracle—your upgraded Daily Gems feature! What’s in store:\n\n * Instant 500 gems on all Shrine purchases.\n * 100 daily gems for 29 days—remember to log in daily to claim.\n * Accessible across all platforms.\n\nEmbrace your destiny with the Oracle's shrine by upgrading today. Find it in the Store.",
+    "p": {
+     "created": 1796719972250,
+     "updated": 1796719972250
+    },
+    "persistent": true,
+    "popped": false,
+    "showInNews": true,
+    "subject": "Shrine of the Oracle             ",
+    "time_received": 1796719972250,
+    "type": "Text",
+    "uid": "MMID-F17441A8-B0A4BD12-9ACD3EFF-27CCC7E12FEB7881F739614B1855BD02"
+   }
+  ],
+  "initialResources": {
+   "gems": 100,
+   "gemstones": null,
+   "gold": 0,
+   "totalBudget": 0
+  },
+  "installs": [
+   {
+    "c_ver": "1.50.31",
+    "id": "273214C3-52F3EB71-13AE6511-421091D5",
+    "model": "SM-S9180",
+    "os": "Android",
+    "p_ver": 384,
+    "ram": 5953,
+    "session": 2,
+    "start": 1796719758,
+    "time": 1796719971
+   }
+  ],
+  "invitedToRate": false,
+  "ironboundXPromoCompleted": false,
+  "ironboundXPromoUTC": "0",
+  "itemFusionUnlocked": false,
+  "jcCraftChoices": 0,
+  "lastAuthInviteTime": 0,
+  "lastPeanutLabsOffer": 0,
+  "lastRewardedDay": 0,
+  "lastSyncTime": 1796719930976,
+  "leaderboardMaxScoresCleared_1_4_8": true,
+  "loginHistory": [
+   [
+    20795,
+    [
+     "1.50.31"
+    ]
+   ]
+  ],
+  "loginToGameCenter": false,
+  "macroDetectStats": {
+   "H4": {
+    "count": null
+   },
+   "H8": {
+    "count": null
+   }
+  },
+  "makingFunMailSent": false,
+  "maxDeltas": {
+   "champ_level": 0,
+   "champ_xp": 0,
+   "gems": 0,
+   "gold": 0,
+   "gross_xp": 0,
+   "hero_level": 0,
+   "hero_xp": 0
+  },
+  "maxGems": 2,
+  "maxHeroAttributes": {
+   "armor": 52.0,
+   "attacksPerSec": 1.0,
+   "cooldownReduction": 1.0,
+   "criticalChance": 0.05,
+   "criticalDamage": 1.0,
+   "deflectRating": 30.0,
+   "dps": 11.0872,
+   "extraExperience": null,
+   "life": 250.0,
+   "maxDamage": 12.3291,
+   "maxLife": 250.0,
+   "minDamage": 8.7894,
+   "power": 7.1,
+   "recovery": null,
+   "toughness": 510.0
+  },
+  "maxTrialOfValorLevel": 0,
+  "medalsInfo": null,
+  "memModDetected": 0,
+  "mobileNotifications": {
+   "androidApproved": true,
+   "androidExternalNotificationToken": "",
+   "androidLastAskedTime": 0,
+   "iosApproved": false,
+   "iosExternalNotificationToken": "",
+   "iosLastAskedTime": 0
+  },
+  "newPlayerNameHintOn": false,
+  "newProfileReported": true,
+  "offersState": {
+   "ElvenDeal": {
+    "duration_minutes": 2880,
+    "endTime": 0,
+    "startTime": 0,
+    "state": 0,
+    "value_pack": {
+     "bought": 0,
+     "lastSeen": 0
+    }
+   },
+   "MasterCraftersBountyDeal": {
+    "duration_minutes": 2940,
+    "endTime": 0,
+    "startTime": 0,
+    "state": 0,
+    "value_pack": {
+     "bought": 0,
+     "lastSeen": 0
+    }
+   },
+   "PrimordialAscentL15": {
+    "duration_minutes": 2880,
+    "endTime": 0,
+    "generators": [
+     {
+      "items": null
+     },
+     {
+      "items": null
+     }
+    ],
+    "startTime": 0,
+    "state": 0,
+    "tiers_value_packs": [
+     {
+      "bought": 0,
+      "lastSeen": 0
+     },
+     {
+      "bought": 0,
+      "lastSeen": 0
+     },
+     {
+      "bought": 0,
+      "lastSeen": 0
+     },
+     {
+      "bought": 0,
+      "lastSeen": 0
+     },
+     {
+      "bought": 0,
+      "lastSeen": 0
+     },
+     {
+      "bought": 0,
+      "lastSeen": 0
+     },
+     {
+      "bought": 0,
+      "lastSeen": 0
+     },
+     {
+      "bought": 0,
+      "lastSeen": 0
+     },
+     {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    ],
+    "value_pack": {
+     "bought": 0,
+     "lastSeen": 0
+    }
+   },
+   "ShrineOfTheOracle": {
+    "duration_minutes": 0,
+    "endTime": 0,
+    "startTime": -1,
+    "state": 1,
+    "value_pack": {
+     "bought": 0,
+     "lastSeen": 0
+    }
+   },
+   "StormaxeDeal": {
+    "duration_minutes": 2940,
+    "endTime": 0,
+    "startTime": 0,
+    "state": 0,
+    "value_pack": {
+     "bought": 0,
+     "lastSeen": 0
+    }
+   },
+   "StormbladeDeal": {
+    "duration_minutes": 2940,
+    "endTime": 0,
+    "startTime": 0,
+    "state": 0,
+    "value_pack": {
+     "bought": 0,
+     "lastSeen": 0
+    }
+   },
+   "StormgunDeal": {
+    "duration_minutes": 2940,
+    "endTime": 0,
+    "startTime": 0,
+    "state": 0,
+    "value_pack": {
+     "bought": 0,
+     "lastSeen": 0
+    }
+   },
+   "SurviveTheLand31": {
+    "duration_minutes": 7200,
+    "endTime": 1722877200000,
+    "startTime": 0,
+    "state": 0,
+    "tiers_value_packs": [
+     {
+      "bought": 0,
+      "lastSeen": 0
+     },
+     {
+      "bought": 0,
+      "lastSeen": 0
+     },
+     {
+      "bought": 0,
+      "lastSeen": 0
+     },
+     {
+      "bought": 0,
+      "lastSeen": 0
+     },
+     {
+      "bought": 0,
+      "lastSeen": 0
+     },
+     {
+      "bought": 0,
+      "lastSeen": 0
+     },
+     {
+      "bought": 0,
+      "lastSeen": 0
+     },
+     {
+      "bought": 0,
+      "lastSeen": 0
+     },
+     {
+      "bought": 0,
+      "lastSeen": 0
+     }
+    ],
+    "value_pack": {
+     "bought": 0,
+     "lastSeen": 0
+    }
+   },
+   "santas_costume": {
+    "duration_minutes": 10080,
+    "endTime": 0,
+    "startTime": 0,
+    "state": 0,
+    "value_pack": {
+     "bought": 0,
+     "lastSeen": 0
+    }
+   }
+  },
+  "oneTimeOffers": null,
+  "peanutlabsExplained": false,
+  "perHeroStatsMap": null,
+  "playStats": {
+   "bossKills": 0,
+   "deaths": 0,
+   "eliteKills": 0,
+   "gems": 1,
+   "gemstones": 1,
+   "gold": 151,
+   "kills": 38,
+   "loot": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "playTime": 137086,
+   "xp": 126
+  },
+  "playerNamesInfo": null,
+  "profileUpgradeLog": null,
+  "pvpMailSent": false,
+  "pvpTickets": 0,
+  "pvpTicketsTimestamp": "0",
+  "pvpWonAtLeastOneFight": false,
+  "rateTheGameLinkFollowed": false,
+  "ratingMessageSent": false,
+  "restedBonus": 0.9699,
+  "salt": "8E5B04D86935491F",
+  "saveCounter": 0,
+  "seedMap": null,
+  "setItemOffered": false,
+  "skins": [
+   "tunic_1",
+   "pants_1",
+   "staff_7",
+   "staff_5"
+  ],
+  "specialOffer": {
+   "accepted": false,
+   "description": "",
+   "durationInSeconds": 0,
+   "gemPrice": 9999,
+   "icon": "",
+   "id": "",
+   "isNew": false,
+   "lastOfferEndTime": 0,
+   "rm_product_id": "",
+   "short_desc": "",
+   "startTime": 0,
+   "title": ""
+  },
+  "stashes": {
+   "main": {
+    "craftResources": null,
+    "gemstones": null,
+    "goneRogue": {
+     "items": null,
+     "rows": 7
+    },
+    "pages": [
+     {
+      "items": null
+     },
+     {
+      "items": null
+     }
+    ]
+   }
+  },
+  "statistics": {
+   "AbilityDamage": {
+    "Fireball": {
+     "max": 56.6016
+    },
+    "arclightning": {
+     "max": null
+    }
+   },
+   "BossKills": {
+    "Heroic": {
+     "magroth": null,
+     "onyxia": null
+    },
+    "Legendary": {
+     "magroth": null,
+     "onyxia": null
+    },
+    "Normal": {
+     "magroth": null,
+     "onyxia": null
+    }
+   },
+   "CompletionTime": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "KillCount": {
+    "any": 38,
+    "demon": 37,
+    "reptilian": 9,
+    "skeleton": 33,
+    "skeleton_archer": 9,
+    "undead": 38
+   },
+   "MaxDamageInflictedInALevel": 419,
+   "MaxUnitsDestroyedWithin24Seconds": 14,
+   "MaxUnitsDestroyedWithin3Seconds": 6
+  },
+  "statsMap": null,
+  "steamCoomeSoonMailSent": false,
+  "steamEarlyAccessMailSent": false,
+  "steamEarlyAccessRewardsMailSent": false,
+  "stormbladeOffered": false,
+  "stormgunOffered": false,
+  "timestamp": 1796719974997,
+  "tooManyGemsDetected": false,
+  "totalGemsReceived": 102,
+  "totalGemsSpent": 100,
+  "totalPlayingTime": 0.0,
+  "totalRewardVideos": 0,
+  "trackedEvents": [
+   "war_supplies_2026_12_07",
+   "gone_rogue_46",
+   "season_of_the_apex_conqueror"
+  ],
+  "trialOfValorChallengeLevel": -1,
+  "trialProgressRewards": null,
+  "tutorialBounties": false,
+  "tutorialQuestsFiltered": true,
+  "unreportedVideos": 0,
+  "uploadCounter": 51,
+  "usedCheats": false,
+  "usedDevEnviroment": false,
+  "usedRobots": false,
+  "userMetricReported": false,
+  "uxTracking": {
+   "ux_ability_used": 1,
+   "ux_hero_moved": 1,
+   "ux_killed_a_dozen": 1,
+   "ux_monster_attacked": 1,
+   "ux_monster_killed": 1,
+   "ux_started_a_level": 1
+  },
+  "version": 384,
+  "videoAdsWatchRatio": 0.5,
+  "visitDiscordMailSent": false,
+  "visitWebsiteMailSent": false,
+  "wardrobePurchased": false,
+  "wardrobePurchased2": false,
+  "wardrobePurchased3": false,
+  "wardrobeSlotsUnlocked": [
+   true,
+   true,
+   false,
+   false,
+   false
+  ]
+ },
+ "wiseman": [
+  {
+   "completed": 0,
+   "id": "TeachTeamManagement"
+  },
+  {
+   "completed": 0,
+   "id": "InGameAbilities"
+  },
+  {
+   "completed": 1,
+   "id": "BuyGems"
+  },
+  {
+   "completed": 0,
+   "id": "HeroPage_Highlight"
+  },
+  {
+   "completed": 0,
+   "id": "EquipAbility"
+  },
+  {
+   "completed": 0,
+   "id": "InGameGear"
+  },
+  {
+   "completed": 0,
+   "id": "GearPage_Highlight"
+  },
+  {
+   "completed": 0,
+   "id": "EquipNewItem"
+  },
+  {
+   "completed": 0,
+   "id": "Use2Fingers"
+  },
+  {
+   "completed": 1,
+   "id": "TapToMove"
+  },
+  {
+   "completed": 1,
+   "id": "TapToAttack"
+  },
+  {
+   "completed": 2,
+   "id": "Gesture_V"
+  },
+  {
+   "completed": 0,
+   "id": "Gesture_A"
+  },
+  {
+   "completed": 0,
+   "id": "Gesture_Z"
+  },
+  {
+   "completed": 0,
+   "id": "Gesture_O"
+  },
+  {
+   "completed": 0,
+   "id": "Gesture_M"
+  },
+  {
+   "completed": 0,
+   "id": "Gesture_W"
+  },
+  {
+   "completed": 0,
+   "id": "Gesture_D"
+  },
+  {
+   "completed": 0,
+   "id": "Craft_Highlight"
+  },
+  {
+   "completed": 0,
+   "id": "Stash_Highlight"
+  },
+  {
+   "completed": 0,
+   "id": "JC_Highlight"
+  }
+ ]
+}

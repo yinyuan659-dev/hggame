@@ -1,0 +1,7 @@
+# runtime artifacts
+eternium.db
+requests.log
+uvicorn.out
+uvicorn.err
+__pycache__/
+*.pyc
