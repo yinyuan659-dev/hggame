@@ -78,3 +78,8 @@ tools/eternium/pairip_agents/**/tomb*.txt
 tools/eternium/winlator/**/*.apk
 tools/eternium/winlator/**/*.png
 tools/eternium/winlator/goldberg/
+
+*.apkm
+*.xapk
+*.apks
+*.idsig
