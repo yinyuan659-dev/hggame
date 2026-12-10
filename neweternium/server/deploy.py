@@ -239,6 +239,19 @@ def main():
             for f in ("server.py", "run_server.py", "seed_profile.json", "docker_setup.sh"):
                 put(c, os.path.join(HERE, f), REMOTE_DIR + "/" + f)
             print(run(c, "bash %s/docker_setup.sh" % REMOTE_DIR, quiet=True))
+        elif cmd == "resetmmid":
+            cmd2 = ('cd /root/eternium_server && python3 -c "import sqlite3; '
+                    "cx=sqlite3.connect('eternium.db'); "
+                    "cx.execute('UPDATE accounts SET mmid=?',('',)); cx.commit(); "
+                    'print(\'cleared\', cx.total_changes)"')
+            print(run(c, cmd2, quiet=True))
+        elif cmd == "dup":
+            put(c, os.path.join(HERE, "server.py"), REMOTE_DIR + "/server.py")
+            if os.path.exists(os.path.join(HERE, "seed_profile.json")):
+                put(c, os.path.join(HERE, "seed_profile.json"), REMOTE_DIR + "/seed_profile.json")
+            print(run(c, "docker restart eternium >/dev/null 2>&1; sleep 3; "
+                        "docker ps --format '{{.Names}} {{.Status}}' | grep eternium; "
+                        "docker logs eternium 2>&1 | tail -3", quiet=True))
         elif cmd == "update":
             put(c, os.path.join(HERE, "server.py"), REMOTE_DIR + "/server.py")
             live = "/etc/letsencrypt/live/gamemm.scddcx.com"

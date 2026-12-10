@@ -11,7 +11,7 @@ body 两种编码：
 存档: 按 UUID 存 sqlite (profiles 表)。首次返回 seed_profile.json。
 checksum 头: 忽略(放宽校验)。
 """
-import os, json, time, zlib, sqlite3, secrets, urllib.parse, logging
+import os, json, time, zlib, sqlite3, secrets, urllib.parse, logging, base64
 
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse, PlainTextResponse
@@ -185,6 +185,158 @@ async def api(request: Request):
 @app.post("/api/ddna/forward")
 async def ddna(request: Request):
     return Response(status_code=204)
+
+
+# ---------- Making Fun Platform (mfp) accounts ----------
+def mfp_db():
+    c = sqlite3.connect(DB)
+    c.execute("CREATE TABLE IF NOT EXISTS accounts(email TEXT PRIMARY KEY, player_id TEXT, "
+              "username TEXT, password TEXT, token TEXT, verified INTEGER, mmid TEXT)")
+    try:
+        c.execute("ALTER TABLE accounts ADD COLUMN mmid TEXT")
+    except Exception:
+        pass
+    return c
+
+
+def gen_mmid():
+    h = secrets.token_hex(28).upper()  # 56 hex chars
+    return "MMID-%s-%s-%s-%s" % (h[0:8], h[8:16], h[16:24], h[24:56])
+
+
+def get_account(email):
+    c = mfp_db()
+    row = c.execute("SELECT email,player_id,username,password,token,verified,mmid FROM accounts WHERE email=?", (email,)).fetchone()
+    c.close()
+    if not row:
+        return None
+    return dict(email=row[0], player_id=row[1], username=row[2], password=row[3],
+                token=row[4], verified=row[5], mmid=row[6])
+
+
+def put_account(a):
+    c = mfp_db()
+    c.execute("INSERT INTO accounts(email,player_id,username,password,token,verified,mmid) VALUES(?,?,?,?,?,?,?) "
+              "ON CONFLICT(email) DO UPDATE SET player_id=excluded.player_id, username=excluded.username, "
+              "password=excluded.password, token=excluded.token, verified=excluded.verified, mmid=excluded.mmid",
+              (a["email"], a["player_id"], a["username"], a["password"], a["token"], a["verified"], a.get("mmid")))
+    c.commit(); c.close()
+
+
+def _b64url(b):
+    return base64.urlsafe_b64encode(b).rstrip(b"=").decode()
+
+
+def make_jwt(player_id, username, mmid, legacy=""):
+    # legacy = MMID of a PRE-EXISTING game to migrate. For a fresh private-server
+    # account there is no prior game, so legacy is empty -> client uploads the
+    # current local character to bind it to the account.
+    header = {"alg": "RS512"}
+    payload = {"iss": "makingfun.com", "aud": "56e9b3fae4b09957c0e0f9a6",
+               "jti": secrets.token_urlsafe(16), "iat": int(time.time()),
+               "sub": player_id, "username": username, "legacy": legacy}
+    h = _b64url(json.dumps(header, separators=(",", ":")).encode())
+    p = _b64url(json.dumps(payload, separators=(",", ":")).encode())
+    sig = _b64url(secrets.token_bytes(256))   # client decodes, does not verify RS512
+    return "%s.%s.%s" % (h, p, sig)
+
+
+def player_obj(a):
+    return {
+        "id": a["player_id"],
+        "username": a["username"],
+        "authTokens": [{"email": a["email"], "provider": "email",
+                        "verified": bool(a["verified"])}],
+    }
+
+
+@app.post("/api/players")
+async def mfp_create_player(request: Request):
+    raw = await request.body()
+    raw_log("MFP POST /api/players body=%r xapikey=%r" % (raw[:400], request.headers.get("x-api-key")))
+    try:
+        body = json.loads(raw)
+    except Exception:
+        body = {}
+    toks = body.get("authTokens") or [{}]
+    email = toks[0].get("email", "")
+    password = toks[0].get("password", "")
+    username = body.get("username", "")
+    a = get_account(email)
+    if not a:
+        # mmid empty = no game linked yet (set when client links its local game)
+        a = dict(email=email, player_id=oid(), username=username,
+                 password=password, token="", verified=0, mmid="")
+    else:
+        a["username"] = username or a["username"]
+        a["password"] = password or a["password"]
+    put_account(a)
+    log.info("mfp create player email=%s id=%s", email, a["player_id"])
+    # real mfp returns 201 with EMPTY body
+    return Response(status_code=201)
+
+
+@app.get("/api/players/emailProfiles/{email}/verificationCode/{code}")
+async def mfp_verify(email: str, code: str):
+    raw_log("MFP GET verify email=%s code=%s" % (email, code))
+    a = get_account(email)
+    if not a:
+        # auto-create if we somehow missed the POST
+        a = dict(email=email, player_id=oid(), username=email.split("@")[0],
+                 password="", token="", verified=0, mmid="")
+    a["verified"] = 1          # accept ANY code (private server)
+    put_account(a)
+    # real mfp returns 204 No Content on successful verification
+    return Response(status_code=204)
+
+
+@app.post("/api/authenticationTokens")
+async def mfp_auth(request: Request):
+    raw = await request.body()
+    raw_log("MFP POST /api/authenticationTokens body=%r" % raw[:300])
+    try:
+        body = json.loads(raw)
+    except Exception:
+        body = {}
+    email = body.get("email", "")
+    a = get_account(email)
+    if not a:
+        a = dict(email=email, player_id=oid(),
+                 username=(email.split("@")[0] if email else "player"),
+                 password=body.get("password", ""), token="", verified=1, mmid="")
+    a["verified"] = 1
+    # legacy = the linked local game MMID (empty on first login -> client links its
+    # local game; non-empty on relogin -> client loads that game from our server)
+    legacy = a.get("mmid") or ""
+    jwt = make_jwt(a["player_id"], a["username"], a["mmid"], legacy=legacy)
+    a["token"] = jwt
+    put_account(a)
+    log.info("mfp auth email=%s legacy=%r", email, legacy)
+    return JSONResponse({"token": jwt}, status_code=200)
+
+
+@app.post("/api/players/{player_id}/authTokens")
+async def mfp_link_token(player_id: str, request: Request):
+    raw = await request.body()
+    raw_log("MFP link player=%s body=%r" % (player_id, raw[:300]))
+    try:
+        body = json.loads(raw)
+    except Exception:
+        body = {}
+    if body.get("provider") == "legacy" and body.get("token"):
+        c = mfp_db()
+        c.execute("UPDATE accounts SET mmid=? WHERE player_id=?", (body["token"], player_id))
+        c.commit(); c.close()
+        log.info("mfp LINK legacy player=%s mmid=%s", player_id, body["token"])
+    return JSONResponse({}, status_code=200)
+
+
+# catch-all for other mfp endpoints (players/{id}/authTokens linking, etc.)
+@app.api_route("/api/{path:path}", methods=["GET", "POST", "PUT", "DELETE", "PATCH"])
+async def mfp_other(path: str, request: Request):
+    raw = await request.body()
+    raw_log("MFP %s /api/%s body=%r" % (request.method, path, raw[:400]))
+    return JSONResponse({}, status_code=200)
 
 
 # PvP / leaderboards — 先回最小/空,按需补
