@@ -15,8 +15,15 @@
 5. **重建+签名+装**：apktool b → zipalign → apksigner(debug key) → `install-multiple`(base_baked + cleanhost config.v7a + bbuild en/mdpi/assets，5 包同一 debug 证书 `435712fc`)。
 6. **验证**：启动 → 过标题 → 加载 Hometown → 主菜单(GUEST 存档) → 进小镇/邮件。**无任何 NPE**。
 
-## 唯一残留（不影响玩）
-- 启动时一个 `BILLING ERROR: Google Play Store Billing / General failure` 弹窗 = 我们把 `s3eAndroidGooglePlayBillingStart` stub 成 return 0 的预期产物，点「好的」关掉即可正常玩。要去掉可后续处理计费 stub。
+## 弹窗处理 (2026-12-10 补)
+- **BILLING ERROR 弹窗：已去掉。** 根因：`RequestProductInformation` 启动时调 `flagStartAsync` 因 `available=false` 抛 "billing unavailable" → catch → 回调 IabResult 码 6 → native 弹 "General failure"。改法：`RequestProductInformation` 开头直接以 `IabResult(0,"ok")`+空 `Inventory` 调 `safe_native_LIST_PRODUCTS_CALLBACK` 并 return（同 Start stub 手法）。LDPlayer+华为真机均验证无弹窗，直接进游戏世界。
+- **华为真机 "此应用与最新版 Android 不兼容" 弹窗：去不掉（32位本质）。** logcat 实锤是 `DeprecatedAbiDialog`——华为 Android 14 对 **32 位 ABI(armeabi-v7a)** 的弃用警告，**与 targetSdk 无关**（已把 targetSdk 用 AXML 补丁 36→34，无效）。只在华为弹，LDPlayer 不弹，可忽略点确定进游戏。**唯一根治=做 64 位包**，但 1.50.31 无 arm64 游戏引擎(`libAPPmageandminions.so`)，仅 `155arm64.apk`(旧版 1.5.5)是 64 位干净无壳。
+
+## 真机验证 (华为 FNE-AN00 / Android 14)
+- 32 位无壳包装上即跑，进到建角色→游戏世界(法师 Dudrum)，字符串/渲染/UI 全正常。证明"华为退出"之前是 pairip/GMS/授权问题，非 32/64 ABI(该机支持 v7a)。
+
+## 工具补充
+- `patch_axml_targetsdk.py` : 直接patch 二进制 AXML 的 targetSdkVersion/minSdkVersion（manifest 为 `apktool d -r` 的二进制态时用）。
 
 ## 关键产物/脚本
 - `dump_strings2.py` + `agent/dump.js`(+`dump_compiled.js`) : dump VM 解密字符串
