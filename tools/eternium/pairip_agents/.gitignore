@@ -1,0 +1,10 @@
+# big binaries / build artifacts / captures —本机用，不入 git
+frida-server-x86
+frida-server-x86.xz
+dump_compiled.js
+agent/node_modules/
+agent/package-lock.json
+*.png
+*.xml
+tomb_*.txt
+*.smali.bak
