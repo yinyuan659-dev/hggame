@@ -21,9 +21,19 @@ DB = os.path.join(HERE, "eternium.db")
 SEED = os.path.join(HERE, "seed_profile.json")
 LOG = os.path.join(HERE, "requests.log")
 
-logging.basicConfig(filename=LOG, level=logging.INFO,
-                    format="%(asctime)s %(message)s")
 log = logging.getLogger("eternium")
+log.setLevel(logging.INFO)
+log.propagate = False
+_fh = logging.FileHandler(LOG, encoding="utf-8")
+_fh.setFormatter(logging.Formatter("%(asctime)s %(message)s"))
+log.addHandler(_fh)
+
+RAW = os.path.join(HERE, "raw.log")
+
+
+def raw_log(line):
+    with open(RAW, "a", encoding="utf-8") as f:
+        f.write(line + "\n")
 
 app = FastAPI()
 
@@ -146,7 +156,11 @@ async def api(request: Request):
     raw = await request.body()
     ct = request.headers.get("content-type", "")
     msg = parse_body(ct, raw)
+    # raw debug: content-type + size + head + parsed method
+    _m = (msg.get("body", {}) or {}).get("_t") if isinstance(msg, dict) else None
+    raw_log("POST ct=%r len=%d parsed_method=%r head=%r" % (ct, len(raw), _m, raw[:120]))
     if not msg:
+        raw_log("  !! parse FAILED, returning errorRes")
         return JSONResponse(envelope({"_t": "errorRes"}))
     body = msg.get("body", {}) if isinstance(msg, dict) else {}
     method = body.get("_t", "?")
