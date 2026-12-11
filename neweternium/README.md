@@ -15,7 +15,9 @@
 | `02_各种坑.md` | **全过程踩过的坑**（frida/烤字符串/签名/ABI/弹窗/更新…），每个坑的现象+根因+解法 |
 | `03_复现步骤.md` | 从零到成品的可复现命令流（dump→烤回→建包→合并→签名→装） |
 | `04_游戏更新拦截与私服对接.md` | 怎么断掉游戏更新锁死当前版本 + 私服对接计划 + **服务器信息** |
-| `05_新窗口开工交接.md` | **私服阶段开工交接**（整段复制到新窗口即可继续） |
+| `05_新窗口开工交接.md` | 私服阶段开工交接 |
+| `06_私服存档同步交接.md` | **最新交接**：账户已通，剩存档 json/v3 同步（复制到新窗口接着干） |
+| `server/` | 私服代码(FastAPI) + 部署工具(deploy.py) |
 | `scripts/` | 全部脚本（dump/烤回/arm64 组包/AXML patch/ELF 对比）+ `agent/dump.js` |
 | `data/` | `string_values.json`(1515 明文) / `string_refs.json` / `holder_classes.txt` |
 | `protocol/` | `CAPTURE_RESULTS.md`(已抓协议) + `cleanhost_RESULT.md`(无壳结论) |
