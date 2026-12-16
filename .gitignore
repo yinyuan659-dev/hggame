@@ -99,3 +99,7 @@ rootAVD/
 build_zygisk/
 tools/Zygisk-Il2CppDumper-src/
 tools/frida-server-*
+
+# 签名工具与 keystore，只留本机
+neweternium/android/
+neweternium/server/server.py.bak.*

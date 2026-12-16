@@ -8,7 +8,7 @@ Usage: patch_host.py <in.so> <out.so>
 import sys, re
 
 NEW_HOST = b"gamemm.scddcx.com"
-API_HOSTS = [b"android-mm.makingfun.com", b"eternium.makingfun.com", b"mfp.makingfun.com"]
+API_HOSTS = [b"android-mm.makingfun.com", b"eternium.makingfun.com", b"mfp.makingfun.com", b"status.mm.makingfun.com"]
 
 
 def patch(data: bytearray):

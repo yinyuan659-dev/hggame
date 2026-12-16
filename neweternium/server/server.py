@@ -11,7 +11,7 @@ body 两种编码：
 存档: 按 UUID 存 sqlite (profiles 表)。首次返回 seed_profile.json。
 checksum 头: 忽略(放宽校验)。
 """
-import os, json, time, zlib, sqlite3, secrets, urllib.parse, logging, base64
+import os, json, time, zlib, sqlite3, secrets, urllib.parse, logging, base64, hashlib
 
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse, PlainTextResponse
@@ -111,11 +111,10 @@ def h_getTimeUTC(data, uuid):
 def h_startup(data, uuid):
     profile = get_profile(uuid)
     if profile is None:
-        profile = load_seed()
-        save_profile(uuid, profile)
-        log.info("startup: new player %s -> seeded", uuid)
-    else:
-        log.info("startup: returning stored profile %s", uuid)
+        # 新账户:无云存档 -> 返回空 startupRes(小响应),客户端用本地角色,随后 updateProfile 上传
+        log.info("startup: new player %s -> no remote profile (use local)", uuid)
+        return envelope({"_t": "startupRes"})
+    log.info("startup: returning stored profile %s", uuid)
     return envelope({"_t": "startupRes", "profile": profile})
 
 
@@ -159,6 +158,7 @@ async def api(request: Request):
     # raw debug: content-type + size + head + parsed method
     _m = (msg.get("body", {}) or {}).get("_t") if isinstance(msg, dict) else None
     raw_log("POST ct=%r len=%d parsed_method=%r head=%r" % (ct, len(raw), _m, raw[:120]))
+    raw_log("  REQ checksum=%r body=%r" % (request.headers.get("checksum"), raw[:2000]))
     if not msg:
         raw_log("  !! parse FAILED, returning errorRes")
         return JSONResponse(envelope({"_t": "errorRes"}))
@@ -355,3 +355,54 @@ async def healthz():
 async def catch_all_get(path: str):
     log.info("GET /%s (unhandled)", path)
     return PlainTextResponse("", status_code=404)
+
+
+@app.post("/fun/api/json/v2")
+async def api_status(request: Request):
+    raw = await request.body()
+    msg = parse_body(request.headers.get("content-type", ""), raw)
+    body = msg.get("body", {}) if isinstance(msg, dict) else {}
+    method = body.get("_t", "?")
+    raw_log("STATUS v2 method=%r len=%d" % (method, len(raw)))
+    if method == "getSystemStatus":
+        return JSONResponse({
+            "_t": "mfmessage",
+            "header": {"_t": "mfheader", "et": int(time.time() * 1000)},
+            "body": {
+                "_t": "systemStatusRes",
+                "status": {"code": 0},
+                "config": {
+                    "server_type": "prod",
+                    "server_URL": "https://gamemm.scddcx.com/api/json/v3",
+                    "CDN_URL": "http://eternium.cachefly.net/eternium/prod",
+                },
+            },
+        })
+    h = HANDLERS.get(method)
+    uuid = request.headers.get("userIdentifier") or "MMID-UNKNOWN"
+    return JSONResponse(h(body.get("data"), uuid) if h else envelope({"_t": method + "Res"}))
+
+
+# ===== response checksum (客户端校验;盐待定,先用空) =====
+from starlette.responses import Response as _Resp
+CHECKSUM_SALT = b"QGgdcO)A(m13%gU.cV~D"
+
+@app.middleware("http")
+async def _add_checksum(request: Request, call_next):
+    resp = await call_next(request)
+    try:
+        body = b""
+        async for chunk in resp.body_iterator:
+            body += chunk if isinstance(chunk, (bytes, bytearray)) else str(chunk).encode()
+    except Exception:
+        return resp
+    ct = resp.headers.get("content-type", "")
+    if "json" in ct and body:
+        try:
+            body = json.dumps(json.loads(body), sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+        except Exception:
+            pass
+    h = dict(resp.headers)
+    h.pop("content-length", None)
+    h["checksum"] = hashlib.sha1(body + CHECKSUM_SALT).hexdigest()
+    return _Resp(content=body, status_code=resp.status_code, headers=h, media_type=resp.media_type)
