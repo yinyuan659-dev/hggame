@@ -83,3 +83,19 @@ tools/eternium/winlator/goldberg/
 *.xapk
 *.apks
 *.idsig
+{{pkgetc}}/
+
+# 抓包结果里有登录令牌，只留本机
+cdn_data/capture_*.jsonl
+cdn_data/capture_mitm.jsonl
+sailor_certs/
+cdn_data/capture_relay.jsonl
+cdn_data/capture_*.jsonl
+mongil_capture/*.mitm
+mongil_capture/*.pcap
+mongil_capture/*.log
+mongil_capture/*_decrypted.txt
+rootAVD/
+build_zygisk/
+tools/Zygisk-Il2CppDumper-src/
+tools/frida-server-*

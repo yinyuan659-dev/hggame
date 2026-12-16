@@ -18,6 +18,8 @@ public class GameDbContext : DbContext
     public DbSet<MailEntity> Mails => Set<MailEntity>();
     public DbSet<QuestProgress> Quests => Set<QuestProgress>();
     public DbSet<GachaHistory> GachaHistories => Set<GachaHistory>();
+    public DbSet<ShopPurchase> ShopPurchases => Set<ShopPurchase>();
+    public DbSet<GachaState> GachaStates => Set<GachaState>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -49,5 +51,7 @@ public class GameDbContext : DbContext
         modelBuilder.Entity<MailEntity>().HasIndex(x => x.UserUID);
         modelBuilder.Entity<QuestProgress>().HasIndex(x => x.UserUID);
         modelBuilder.Entity<GachaHistory>().HasIndex(x => x.UserUID);
+        modelBuilder.Entity<ShopPurchase>().HasIndex(x => new { x.UserUID, x.ProductTID }).IsUnique();
+        modelBuilder.Entity<GachaState>().HasIndex(x => new { x.UserUID, x.GachaTID }).IsUnique();
     }
 }

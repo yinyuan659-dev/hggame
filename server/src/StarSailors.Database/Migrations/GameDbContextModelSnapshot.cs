@@ -99,6 +99,43 @@ namespace StarSailors.Database.Migrations
                     b.ToTable("gacha_history");
                 });
 
+            modelBuilder.Entity("StarSailors.Database.Entities.GachaState", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<int>("Count")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ExchangeCharacterCount")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ExchangeMemoryPieceCount")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("GachaTID")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Point")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("UpdateTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<long>("UserUID")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserUID", "GachaTID")
+                        .IsUnique();
+
+                    b.ToTable("gacha_state");
+                });
+
             modelBuilder.Entity("StarSailors.Database.Entities.InventoryItem", b =>
                 {
                     b.Property<long>("ItemUID")
@@ -278,6 +315,40 @@ namespace StarSailors.Database.Migrations
                     b.ToTable("quest");
                 });
 
+            modelBuilder.Entity("StarSailors.Database.Entities.ShopPurchase", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<int>("BuyCount")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("LastBuyTime")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("ProductTID")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ShopTID")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("TotalBuyCount")
+                        .HasColumnType("integer");
+
+                    b.Property<long>("UserUID")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserUID", "ProductTID")
+                        .IsUnique();
+
+                    b.ToTable("shop_purchase");
+                });
+
             modelBuilder.Entity("StarSailors.Database.Entities.StageProgress", b =>
                 {
                     b.Property<long>("Id")
@@ -359,6 +430,9 @@ namespace StarSailors.Database.Migrations
                     b.Property<long>("GuildUID")
                         .HasColumnType("bigint");
 
+                    b.Property<bool>("IsCreated")
+                        .HasColumnType("boolean");
+
                     b.Property<int>("Lang")
                         .HasColumnType("integer");
 
@@ -409,6 +483,17 @@ namespace StarSailors.Database.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("StarSailors.Database.Entities.GachaState", b =>
+                {
+                    b.HasOne("StarSailors.Database.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserUID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("StarSailors.Database.Entities.InventoryItem", b =>
                 {
                     b.HasOne("StarSailors.Database.Entities.User", "User")
@@ -446,6 +531,17 @@ namespace StarSailors.Database.Migrations
                 {
                     b.HasOne("StarSailors.Database.Entities.User", "User")
                         .WithMany("Quests")
+                        .HasForeignKey("UserUID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("StarSailors.Database.Entities.ShopPurchase", b =>
+                {
+                    b.HasOne("StarSailors.Database.Entities.User", "User")
+                        .WithMany()
                         .HasForeignKey("UserUID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();

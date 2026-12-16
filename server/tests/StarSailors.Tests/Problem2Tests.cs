@@ -60,7 +60,7 @@ public static class Problem2Tests
             var gm = new GmBridge(db, NullLogger<GmBridge>.Instance);
             var ids = new IdGenerator();
             ids.Initialize(db);
-            var players = new PlayerService(db, ids, opt, gm);
+            var players = new PlayerService(db, ids, opt, gm, new RewardService(db, ids, gm, NullLogger<RewardService>.Instance));
 
             Check(await gm.IsAccountBannedAsync(1001), "GmBridge 判定被封账号 1001 为封禁中");
             Check(!await gm.IsAccountBannedAsync(1002), "GmBridge 判定正常账号 1002 未封禁");

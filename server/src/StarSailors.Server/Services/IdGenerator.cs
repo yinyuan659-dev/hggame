@@ -41,7 +41,6 @@ public sealed class IdGenerator
     private long _equipmentUid = EquipmentStart;
     private long _artifactUid = ArtifactStart;
     private long _itemUid = ItemStart;
-    private long _gachaUid = GachaStart;
 
     /// <summary>
     /// 启动时调用：从数据库读取各号段内已存在的最大 UID，把计数器推进到 max，
@@ -68,8 +67,6 @@ public sealed class IdGenerator
             _equipmentUid = SeedFromInventory(db, InventoryKind.Equipment, EquipmentStart, ArtifactStart - 1);
             _artifactUid = SeedFromInventory(db, InventoryKind.Artifact, ArtifactStart, ItemStart - 1);
             _itemUid = SeedFromInventory(db, InventoryKind.Item, ItemStart, GachaStart - 1);
-            // 抽卡实例 UID 当前无独立持久化表，保持段起点。
-            _gachaUid = GachaStart;
         }
     }
 
@@ -108,7 +105,12 @@ public sealed class IdGenerator
     public long NextEquipmentUid() => Interlocked.Increment(ref _equipmentUid);
     public long NextArtifactUid() => Interlocked.Increment(ref _artifactUid);
     public long NextItemUid() => Interlocked.Increment(ref _itemUid);
-    public long NextGachaUid() => Interlocked.Increment(ref _gachaUid);
+
+    /// <summary>
+    /// 卡池在客户端存档里的 UID：号段起点 + 卡池 TID，不占计数器。
+    /// 每个玩家每个卡池只有一份状态，玩家只看得到自己的存档，所以不需要跨玩家唯一。
+    /// </summary>
+    public static long GachaUid(int gachaTid) => GachaStart + gachaTid;
 }
 
 /// <summary>inventory.Kind 取值（与 <see cref="StarSailors.Database.Entities.InventoryItem.Kind"/> 一致）。</summary>

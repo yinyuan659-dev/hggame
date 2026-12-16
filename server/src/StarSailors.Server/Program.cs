@@ -21,6 +21,9 @@ builder.Services.AddDbContext<GameDbContext>(opt => opt.UseNpgsql(connString));
 builder.Services.AddSingleton<IdGenerator>();
 builder.Services.AddScoped<PlayerService>();
 builder.Services.AddScoped<GmBridge>();
+builder.Services.AddScoped<RewardService>();
+builder.Services.AddScoped<ShopService>();
+builder.Services.AddScoped<GachaService>();
 builder.Services.AddHttpClient("cdn");
 
 // 包分发器（单例）：注册核心接口处理器，其余接口由控制器基类返回空 TRes。

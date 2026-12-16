@@ -46,6 +46,13 @@ public class User
     public long ServerUID { get; set; }
 
     public string Name { get; set; } = "";
+
+    /// <summary>
+    /// 是否已经建过角色（选了主角、起了名字）。登录时只建玩家档，建角色由客户端的 Character/CreateChar 完成；
+    /// 没建角色的玩家不能读存档，也不能做任何业务操作。
+    /// </summary>
+    public bool IsCreated { get; set; }
+
     public int Level { get; set; } = 1;
     public long Exp { get; set; }
 
@@ -197,6 +204,55 @@ public class QuestProgress
     public int Progress { get; set; }
     public bool IsCompleted { get; set; }
     public bool IsRewarded { get; set; }
+    public DateTime UpdateTime { get; set; } = DateTime.UtcNow;
+}
+
+/// <summary>商店购买计数：每个玩家每个商品一行，用于限购校验。</summary>
+[Table("shop_purchase")]
+public class ShopPurchase
+{
+    [Key]
+    public long Id { get; set; }
+
+    public long UserUID { get; set; }
+    [ForeignKey(nameof(UserUID))]
+    public User User { get; set; }
+
+    public int ProductTID { get; set; }
+    public int ShopTID { get; set; }
+
+    /// <summary>当前重置周期内的购买次数。周期是否已过由 LastBuyTime 与商店的 ResetType 判定，读取时再归零。</summary>
+    public int BuyCount { get; set; }
+
+    /// <summary>累计购买次数（不随周期重置）。</summary>
+    public int TotalBuyCount { get; set; }
+
+    public DateTime LastBuyTime { get; set; } = DateTime.UtcNow;
+}
+
+/// <summary>玩家在每个卡池上的累计状态：每个玩家每个卡池一行。</summary>
+[Table("gacha_state")]
+public class GachaState
+{
+    [Key]
+    public long Id { get; set; }
+
+    public long UserUID { get; set; }
+    [ForeignKey(nameof(UserUID))]
+    public User User { get; set; }
+
+    public int GachaTID { get; set; }
+
+    /// <summary>可用来兑换保底奖励的点数（每抽 +1，兑换时扣）。</summary>
+    public int Point { get; set; }
+
+    /// <summary>在这个卡池累计抽了多少次（用于次数上限）。</summary>
+    public int Count { get; set; }
+
+    /// <summary>用点数兑换过几次角色 / 几次记忆碎片。</summary>
+    public int ExchangeCharacterCount { get; set; }
+    public int ExchangeMemoryPieceCount { get; set; }
+
     public DateTime UpdateTime { get; set; } = DateTime.UtcNow;
 }
 

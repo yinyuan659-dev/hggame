@@ -117,7 +117,22 @@ Console.WriteLine();
 Console.WriteLine("---- 问题2：游戏服读取 GM 封号/维护标记 ----");
 int failures2 = await StarSailors.Tests.Problem2Tests.RunAsync();
 
-int total = failures + failures2;
+// ===== 商店购买 =====
+Console.WriteLine();
+Console.WriteLine("---- 商店：Shop/ProductPurchase ----");
+int failures3 = await StarSailors.Tests.ShopTests.RunAsync();
+
+// ===== 建号 =====
+Console.WriteLine();
+Console.WriteLine("---- 建号：Character/Login → CreateChar → LoadChar ----");
+int failures5 = await StarSailors.Tests.AccountTests.RunAsync();
+
+// ===== 抽卡 =====
+Console.WriteLine();
+Console.WriteLine("---- 抽卡：Gacha/Use、Gacha/PointUse ----");
+int failures4 = await StarSailors.Tests.GachaTests.RunAsync();
+
+int total = failures + failures2 + failures3 + failures4 + failures5;
 Console.WriteLine();
 Console.WriteLine(total == 0 ? "==== 所有测试通过 ====" : $"==== 共失败 {total} 项 ====");
 return total == 0 ? 0 : 1;

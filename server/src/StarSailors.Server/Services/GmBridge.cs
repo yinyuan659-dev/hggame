@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using Npgsql;
 using StarSailors.Database;
 using StarSailors.Shared.Enums;
@@ -17,7 +19,7 @@ namespace StarSailors.Server.Services;
 /// 游戏服 ← GM 后台 的只读桥接：读取 GM 后台写入共享库的运营标记（封号/维护/公告/配置）。
 ///
 /// 设计要点：
-/// - GM 表（ban_record / gm_server_setting / announcement / gm_gacha_rate / gm_game_const / gm_shop_product）
+/// - GM 表（ban_record / gm_server_setting / announcement / gm_gacha_banner / gm_gacha_rate / gm_game_const / gm_shop_product）
 ///   归 GM 后台所有、由 GM 后台建表；游戏服只读。为避免把这些表纳入游戏服的 EF 迁移（否则会争夺建表职责），
 ///   这里一律用原始 SQL 读取，并对“表尚不存在”(GM 后台还没启动) 等异常做降级：返回安全默认值，不影响登录主流程。
 /// - account.IsBlocked 属于游戏表，直接用 EF 读。
@@ -204,6 +206,85 @@ public sealed class GmBridge
         return (once, tenth);
     }
 
+    /// <summary>
+    /// 读取卡池的运营配置（gm_gacha_banner）。<paramref name="gachaTid"/> 为 null 时取全部卡池。
+    /// 表不存在或读取失败时返回空列表（调用方按“卡池不存在”处理）。
+    /// </summary>
+    public async Task<List<GachaBannerConfig>> GetGachaBannersAsync(int? gachaTid = null, CancellationToken ct = default)
+    {
+        var list = new List<GachaBannerConfig>();
+        try
+        {
+            await using var conn = new NpgsqlConnection(_connStr);
+            await conn.OpenAsync(ct);
+            await using var cmd = conn.CreateCommand();
+            cmd.CommandText =
+                "SELECT \"GachaTID\", \"UseCurrencyType\", \"UseItemTID\", \"UseItemCount\", \"UseDiamondCount\", " +
+                "\"PityGachaPoint\", \"MaxGachaCount\", \"StartAt\", \"EndAt\", \"IsEnabled\" " +
+                "FROM gm_gacha_banner" + (gachaTid.HasValue ? " WHERE \"GachaTID\" = @tid" : "") +
+                " ORDER BY \"SortOrder\", \"GachaTID\"";
+            if (gachaTid.HasValue) cmd.Parameters.AddWithValue("tid", gachaTid.Value);
+            await using var reader = await cmd.ExecuteReaderAsync(ct);
+            while (await reader.ReadAsync(ct))
+            {
+                list.Add(new GachaBannerConfig
+                {
+                    GachaTID = reader.GetInt32(0),
+                    UseCurrencyType = reader.IsDBNull(1) ? "" : reader.GetString(1),
+                    UseItemTID = reader.GetInt32(2),
+                    UseItemCount = reader.GetInt32(3),
+                    UseDiamondCount = reader.GetInt32(4),
+                    PityGachaPoint = reader.GetInt32(5),
+                    MaxGachaCount = reader.GetInt32(6),
+                    StartAt = reader.IsDBNull(7) ? (DateTime?)null : reader.GetDateTime(7).ToUniversalTime(),
+                    EndAt = reader.IsDBNull(8) ? (DateTime?)null : reader.GetDateTime(8).ToUniversalTime(),
+                    IsEnabled = reader.GetBoolean(9),
+                });
+            }
+        }
+        catch (Exception ex)
+        {
+            _log.LogWarning("读取卡池配置失败（gm_gacha_banner 可能尚未建）：{Msg}", ex.Message);
+        }
+        return list;
+    }
+
+    /// <summary>
+    /// 读取某卡池的概率行（gm_gacha_rate），带 UP 概率，供抽卡掷骰用。
+    /// 表不存在或读取失败时返回空列表。
+    /// </summary>
+    public async Task<List<GachaRateConfig>> GetGachaRateRowsAsync(int gachaTid, CancellationToken ct = default)
+    {
+        var list = new List<GachaRateConfig>();
+        try
+        {
+            await using var conn = new NpgsqlConnection(_connStr);
+            await conn.OpenAsync(ct);
+            await using var cmd = conn.CreateCommand();
+            cmd.CommandText =
+                "SELECT \"CountType\", \"RewardType\", \"QualityValue\", \"Rate\", \"PickUpRate\" " +
+                "FROM gm_gacha_rate WHERE \"GachaTID\" = @tid ORDER BY \"Id\"";
+            cmd.Parameters.AddWithValue("tid", gachaTid);
+            await using var reader = await cmd.ExecuteReaderAsync(ct);
+            while (await reader.ReadAsync(ct))
+            {
+                list.Add(new GachaRateConfig
+                {
+                    CountType = reader.IsDBNull(0) ? "ONCE" : reader.GetString(0),
+                    RewardType = reader.IsDBNull(1) ? "" : reader.GetString(1),
+                    QualityValue = reader.GetInt32(2),
+                    Rate = reader.GetInt32(3),
+                    PickUpRate = reader.GetInt32(4),
+                });
+            }
+        }
+        catch (Exception ex)
+        {
+            _log.LogWarning("读取抽卡概率失败（gm_gacha_rate 可能尚未建）：{Msg}", ex.Message);
+        }
+        return list;
+    }
+
     // ---------------- 游戏常量 ----------------
 
     /// <summary>读取 GM 维护的游戏常量（gm_game_const）。返回 Key → (Value1,Value2,Value3)。表不存在时返回空字典。</summary>
@@ -227,6 +308,115 @@ public sealed class GmBridge
             _log.LogWarning("读取游戏常量失败（gm_game_const 可能尚未建）：{Msg}", ex.Message);
         }
         return map;
+    }
+
+    // ---------------- 商店配置 ----------------
+
+    /// <summary>
+    /// 读取指定商品的配置（gm_shop_product，只含游戏内货币购买的商品）。返回 ProductID → 配置；
+    /// 表不存在、读取失败或商品不在表里时，结果里就没有该 ID（调用方按“商品不存在”处理）。
+    /// </summary>
+    public async Task<Dictionary<int, ShopProductConfig>> GetShopProductsAsync(
+        IReadOnlyCollection<int> productIds, CancellationToken ct = default)
+    {
+        var map = new Dictionary<int, ShopProductConfig>();
+        if (productIds == null || productIds.Count == 0) return map;
+        try
+        {
+            await using var conn = new NpgsqlConnection(_connStr);
+            await conn.OpenAsync(ct);
+            await using var cmd = conn.CreateCommand();
+            cmd.CommandText =
+                "SELECT \"ProductID\", \"ShopID\", \"ProductType\", \"RewardID\", \"RewardCount\", \"PriceItemID\", " +
+                "\"PriceItemCount\", \"ProductCount\", \"IsSoldOut\", \"StartDate\", \"EndDate\", \"EnablePurchase\" " +
+                "FROM gm_shop_product WHERE \"ProductID\" = ANY(@ids)";
+            cmd.Parameters.AddWithValue("ids", productIds.ToArray());
+            await using var reader = await cmd.ExecuteReaderAsync(ct);
+            while (await reader.ReadAsync(ct))
+            {
+                var p = new ShopProductConfig
+                {
+                    ProductID = reader.GetInt32(0),
+                    ShopID = reader.GetInt32(1),
+                    ProductType = reader.IsDBNull(2) ? "" : reader.GetString(2),
+                    RewardID = reader.GetInt32(3),
+                    RewardCount = reader.GetInt32(4),
+                    PriceItemID = reader.GetInt32(5),
+                    PriceItemCount = reader.GetInt32(6),
+                    ProductCount = reader.GetInt32(7),
+                    IsSoldOut = reader.GetBoolean(8),
+                    StartDate = reader.IsDBNull(9) ? (DateTime?)null : reader.GetDateTime(9).ToUniversalTime(),
+                    EndDate = reader.IsDBNull(10) ? (DateTime?)null : reader.GetDateTime(10).ToUniversalTime(),
+                    EnablePurchase = reader.GetBoolean(11),
+                };
+                map[p.ProductID] = p;
+            }
+        }
+        catch (Exception ex)
+        {
+            _log.LogWarning("读取商店商品失败（gm_shop_product 可能尚未建）：{Msg}", ex.Message);
+        }
+        return map;
+    }
+
+    // ---------------- 客户端数值表（gm_table_row） ----------------
+
+    /// <summary>
+    /// 按某个数值字段取客户端数值表的行（gm_table_row，由 tools/import_tabledata.py 导入的整行 JSON）。
+    /// 例：<c>GetTableRowsAsync("TItem", "ID", ids)</c>、<c>GetTableRowsAsync("TReward", "GroupID", groupIds)</c>。
+    /// 表不存在或读取失败时返回空列表。
+    /// </summary>
+    public async Task<List<JObject>> GetTableRowsAsync(
+        string tableName, string keyField, IReadOnlyCollection<long> keys, CancellationToken ct = default)
+    {
+        var rows = new List<JObject>();
+        if (keys == null || keys.Count == 0) return rows;
+        try
+        {
+            await using var conn = new NpgsqlConnection(_connStr);
+            await conn.OpenAsync(ct);
+            await using var cmd = conn.CreateCommand();
+            cmd.CommandText =
+                "SELECT data_json::text FROM gm_table_row " +
+                "WHERE table_name = @table AND (data_json->>@key)::bigint = ANY(@keys) ORDER BY row_index";
+            cmd.Parameters.AddWithValue("table", tableName);
+            cmd.Parameters.AddWithValue("key", keyField);
+            cmd.Parameters.AddWithValue("keys", keys.ToArray());
+            await using var reader = await cmd.ExecuteReaderAsync(ct);
+            while (await reader.ReadAsync(ct))
+            {
+                rows.Add(JObject.Parse(reader.GetString(0)));
+            }
+        }
+        catch (Exception ex)
+        {
+            _log.LogWarning("读取数值表 {Table} 失败（gm_table_row 可能尚未导入）：{Msg}", tableName, ex.Message);
+        }
+        return rows;
+    }
+
+    /// <summary>取客户端数值表的全部行（只用于行数很少的表）。表不存在或读取失败时返回空列表。</summary>
+    public async Task<List<JObject>> GetAllTableRowsAsync(string tableName, CancellationToken ct = default)
+    {
+        var rows = new List<JObject>();
+        try
+        {
+            await using var conn = new NpgsqlConnection(_connStr);
+            await conn.OpenAsync(ct);
+            await using var cmd = conn.CreateCommand();
+            cmd.CommandText = "SELECT data_json::text FROM gm_table_row WHERE table_name = @table ORDER BY row_index";
+            cmd.Parameters.AddWithValue("table", tableName);
+            await using var reader = await cmd.ExecuteReaderAsync(ct);
+            while (await reader.ReadAsync(ct))
+            {
+                rows.Add(JObject.Parse(reader.GetString(0)));
+            }
+        }
+        catch (Exception ex)
+        {
+            _log.LogWarning("读取数值表 {Table} 失败（gm_table_row 可能尚未导入）：{Msg}", tableName, ex.Message);
+        }
+        return rows;
     }
 
     // ---------------- helpers ----------------
@@ -272,6 +462,77 @@ public sealed class GmBridge
         public string ViVN { get; set; } = "";
         public string ThTH { get; set; } = "";
     }
+}
+
+/// <summary>商店商品配置（gm_shop_product 的一行）。</summary>
+public sealed class ShopProductConfig
+{
+    public int ProductID { get; set; }
+    public int ShopID { get; set; }
+
+    /// <summary>TProductType 名：ITEM / REWARD / CHARACTERCOSTUME。</summary>
+    public string ProductType { get; set; } = "";
+
+    /// <summary>ITEM 时是 TItem.ID，REWARD 时是 TReward.GroupID。</summary>
+    public int RewardID { get; set; }
+    public int RewardCount { get; set; }
+
+    /// <summary>价格货币的道具 TID；免费商品为 0。</summary>
+    public int PriceItemID { get; set; }
+
+    /// <summary>实付单价（已是折后价，折扣率只用于客户端显示原价）。</summary>
+    public int PriceItemCount { get; set; }
+
+    /// <summary>每个重置周期的限购次数，0 = 不限。</summary>
+    public int ProductCount { get; set; }
+
+    public bool IsSoldOut { get; set; }
+    public DateTime? StartDate { get; set; }
+    public DateTime? EndDate { get; set; }
+    public bool EnablePurchase { get; set; }
+}
+
+/// <summary>卡池的运营配置（gm_gacha_banner 的一行）：开关、档期、单抽价格、次数上限。</summary>
+public sealed class GachaBannerConfig
+{
+    public int GachaTID { get; set; }
+
+    /// <summary>ITEM = 只能用道具抽；ALL = 道具或钻石都可以。</summary>
+    public string UseCurrencyType { get; set; } = "";
+
+    /// <summary>抽卡道具的 TID 和单抽消耗的个数。</summary>
+    public int UseItemTID { get; set; }
+    public int UseItemCount { get; set; }
+
+    /// <summary>单抽消耗的钻石数。</summary>
+    public int UseDiamondCount { get; set; }
+
+    /// <summary>兑换保底奖励需要的点数；0 = 这个卡池不累计点数。</summary>
+    public int PityGachaPoint { get; set; }
+
+    /// <summary>累计可抽的次数上限，0 = 不限。</summary>
+    public int MaxGachaCount { get; set; }
+
+    public DateTime? StartAt { get; set; }
+    public DateTime? EndAt { get; set; }
+    public bool IsEnabled { get; set; }
+}
+
+/// <summary>卡池概率（gm_gacha_rate 的一行）。同一卡池同一 CountType 的 Rate 合计应为 10000。</summary>
+public sealed class GachaRateConfig
+{
+    /// <summary>ONCE = 普通抽；TENTH = 十连里的保底位。</summary>
+    public string CountType { get; set; } = "ONCE";
+
+    /// <summary>CHARACTER / MEMORYPIECE。</summary>
+    public string RewardType { get; set; } = "";
+    public int QualityValue { get; set; }
+
+    /// <summary>抽到这个品质的概率（万分比）。</summary>
+    public int Rate { get; set; }
+
+    /// <summary>抽到这个品质后，是 UP 奖品的概率（万分比）；0 = 该品质没有 UP。</summary>
+    public int PickUpRate { get; set; }
 }
 
 /// <summary>维护状态（从 GM 配置解析而来）。</summary>
