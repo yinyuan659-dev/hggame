@@ -554,7 +554,15 @@ async def _add_checksum(request: Request, call_next):
             body = json.dumps(json.loads(body), sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
         except Exception:
             pass
-    h = dict(resp.headers)
-    h.pop("content-length", None)
-    h["checksum"] = hashlib.md5(body + CHECKSUM_SALT).hexdigest()  # 响应校验=MD5(data+salt),见 libAPP 0x61f330/0x9e15f0
-    return _Resp(content=body, status_code=resp.status_code, headers=h, media_type=resp.media_type)
+    new = _Resp(content=body, status_code=resp.status_code)
+    new.raw_headers = _rebuild_headers(resp.raw_headers, body)
+    return new
+
+
+def _rebuild_headers(raw_headers, body):
+    """保留原响应的全部头(含多个同名 set-cookie;用 dict 复制会只剩一个),
+    重算 content-length,并加响应校验头 checksum = MD5(body + salt)(libAPP 0x61f330/0x9e15f0)。"""
+    out = [(k, v) for (k, v) in raw_headers if k.lower() not in (b"content-length", b"checksum")]
+    out.append((b"content-length", str(len(body)).encode("latin-1")))
+    out.append((b"checksum", hashlib.md5(body + CHECKSUM_SALT).hexdigest().encode("latin-1")))
+    return out
