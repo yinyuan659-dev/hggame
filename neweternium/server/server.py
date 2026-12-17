@@ -9,7 +9,7 @@ body 两种编码：
 
 方法: getTimeUTC / startup / updateProfile / popMessages / getSystemStatus / getGameEvents
 存档: 按 UUID 存 sqlite (profiles 表)。首次返回 seed_profile.json。
-checksum 头: 忽略(放宽校验)。
+checksum: 响应头=MD5(排序后的响应JSON+salt);请求头=SHA1(J+salt),见 REQCHK(ETERNIUM_CHECK_MODE=log|enforce)。
 """
 import os, json, time, zlib, sqlite3, secrets, urllib.parse, logging, base64, hashlib
 
@@ -35,7 +35,139 @@ def raw_log(line):
     with open(RAW, "a", encoding="utf-8") as f:
         f.write(line + "\n")
 
+# ---------- 反作弊:请求 checksum 校验 + 数值合理性 ----------
+# 模式:log = 只记录不拦截(默认);enforce = 校验不过直接拒收
+CHECK_MODE = os.environ.get("ETERNIUM_CHECK_MODE", "log")
+
+
+def _req_checksum_candidates(ct, raw):
+    """请求 checksum = SHA1(J + salt),已用真实请求验证(2026-12-17 REQCHK 日志):
+    - application/zlib(updateProfile 等):J = 压缩后的原始字节
+    - x-www-form-urlencoded:J = url 解码后的 json 字段值"""
+    ct = (ct or "").lower()
+    try:
+        if "zlib" in ct:
+            return [("zlib原始字节", raw)]
+        if "x-www-form-urlencoded" in ct:
+            js = urllib.parse.parse_qs(raw.decode("utf-8", "replace")).get("json", [None])[0]
+            return [("urlencoded-json值", js.encode("utf-8"))] if js is not None else []
+        return [("原始body", raw)]
+    except Exception as e:
+        log.warning("REQCHK candidates failed ct=%s err=%s", ct, e)
+        return []
+
+
+def verify_req_checksum(ct, raw, given):
+    if not given:
+        return False, "缺少checksum头"
+    g = given.strip().lower()
+    for name, b in _req_checksum_candidates(ct, raw):
+        if hashlib.sha1(b + CHECKSUM_SALT).hexdigest() == g:
+            return True, name
+    return False, "不匹配"
+
+
+def _stats(p):
+    r = (p or {}).get("resources", {}) or {}
+    gold = ((r.get("goldWallets", {}) or {}).get("main", {}) or {}).get("balance") or 0
+    heroes = ((p or {}).get("heroes", {}) or {}).values()
+    lv = max([h.get("level") or 0 for h in heroes] or [0])
+    xp = sum([h.get("xp") or 0 for h in heroes])
+    return {"gems": r.get("gems") or 0, "gold": gold, "maxLevel": lv, "xp": xp,
+            "heroes": len((p or {}).get("heroes", {}) or {})}
+
+
+SANITY_MODE = os.environ.get("ETERNIUM_SANITY_MODE", "log")  # log | enforce(enforce=违规存档不入库,保留上一份)
+MAX_HERO_LEVEL = 70  # gameParams.storyLevels 最高 70
+
+
+def _ledger_violations(p):
+    """账本:余额 = 收入 - 支出。2026-12-17 在服务器 5 份真实存档(含有消费记录的)上验证全部成立。"""
+    v = []
+    r = (p or {}).get("resources", {}) or {}
+    u = (p or {}).get("userdata", {}) or {}
+    gems, gr, gs = r.get("gems"), u.get("totalGemsReceived"), u.get("totalGemsSpent")
+    if None not in (gems, gr, gs) and gems != gr - gs:
+        v.append("宝石账不平 余额%s!=收入%s-支出%s" % (gems, gr, gs))
+    for name, w in (r.get("goldWallets") or {}).items():
+        b, rc, sp = (w or {}).get("balance"), (w or {}).get("received"), (w or {}).get("spent")
+        if None not in (b, rc, sp) and b != rc - sp:
+            v.append("金币[%s]账不平 余额%s!=收入%s-支出%s" % (name, b, rc, sp))
+    return v
+
+
+def _flag_violations(p):
+    """客户端自己写入的作弊标记(正常存档里都是 0/False/None)。"""
+    u = (p or {}).get("userdata", {}) or {}
+    v = []
+    if u.get("memModDetected"):
+        v.append("memModDetected=%s" % u.get("memModDetected"))
+    if u.get("usedCheats"):
+        v.append("usedCheats")
+    if u.get("tooManyGemsDetected"):
+        v.append("tooManyGemsDetected")
+    if u.get("cheatFlags"):
+        v.append("cheatFlags=%s" % u.get("cheatFlags"))
+    return v
+
+
+def _monotonic_violations(old, new):
+    """只增不减的计数;英雄可能被删除,所以只比较两边都存在的英雄。"""
+    v = []
+    ou, nu = (old.get("userdata") or {}), (new.get("userdata") or {})
+    for k in ("uploadCounter", "totalGemsReceived", "totalGemsSpent"):
+        a, b = ou.get(k), nu.get(k)
+        if isinstance(a, (int, float)) and isinstance(b, (int, float)) and b < a:
+            v.append("%s回退 %s->%s" % (k, a, b))
+    ow = ((old.get("resources") or {}).get("goldWallets") or {})
+    nw = ((new.get("resources") or {}).get("goldWallets") or {})
+    for name in set(ow) & set(nw):
+        for k in ("received", "spent"):
+            a, b = (ow[name] or {}).get(k), (nw[name] or {}).get(k)
+            if isinstance(a, (int, float)) and isinstance(b, (int, float)) and b < a:
+                v.append("金币[%s].%s回退 %s->%s" % (name, k, a, b))
+    # 英雄 xp 是"当前等级内的进度",升级会清零(2026-12-17 实测:2级xp451 -> 3级xp235),
+    # 所以按 (等级, xp) 一起比较:等级降了,或同级 xp 变少,才算回退
+    oh, nh = (old.get("heroes") or {}), (new.get("heroes") or {})
+    for hid in set(oh) & set(nh):
+        a = ((oh[hid] or {}).get("level") or 0, (oh[hid] or {}).get("xp") or 0)
+        b = ((nh[hid] or {}).get("level") or 0, (nh[hid] or {}).get("xp") or 0)
+        if b < a:
+            v.append("英雄%s 进度回退 L%s/xp%s->L%s/xp%s" % ((nh[hid] or {}).get("name"), a[0], a[1], b[0], b[1]))
+    return v
+
+
+def sanity_check(uuid, new_profile):
+    """返回违规列表(空=正常),并记录本次存档相对上一份的变化量。"""
+    c = db()
+    row = c.execute("SELECT profile, updated_at FROM profiles WHERE uuid=?", (uuid,)).fetchone()
+    c.close()
+    v = _ledger_violations(new_profile) + _flag_violations(new_profile)
+    for h in ((new_profile or {}).get("heroes") or {}).values():
+        if (h or {}).get("level") and h["level"] > MAX_HERO_LEVEL:
+            v.append("英雄%s等级%s>%s" % (h.get("name"), h["level"], MAX_HERO_LEVEL))
+    n = _stats(new_profile)
+    if not row:
+        log.info("SANITY uuid=%s 首次存档 %s 违规=%s", uuid, n, v)
+        return v
+    old = json.loads(row[0])
+    v += _monotonic_violations(old, new_profile)
+    o = _stats(old)
+    dt = int(time.time()) - (row[1] or 0)
+    d = {k: n[k] - o[k] for k in n}
+    log.info("SANITY uuid=%s dt=%ss 变化=%s 新值=%s 违规=%s", uuid, dt, d, n, v)
+    return v
+
+
 app = FastAPI()
+
+# ---------- admin 后台(admin.py 缺失或出错时不影响游戏服务) ----------
+try:
+    from admin import router as admin_router, LAST_SEEN as ADMIN_LAST_SEEN
+    app.include_router(admin_router)
+except Exception as _e:
+    admin_router, ADMIN_LAST_SEEN = None, None
+    log.warning("admin 后台未加载: %s", _e)
 
 
 # ---------- storage ----------
@@ -121,13 +253,26 @@ def h_startup(data, uuid):
 def h_updateProfile(data, uuid):
     profile = (data or {}).get("profile")
     if profile is not None:
-        save_profile(uuid, profile)
-        log.info("updateProfile: saved %s", uuid)
+        bad = sanity_check(uuid, profile)
+        if bad and SANITY_MODE == "enforce":
+            # 不入库:服务器保留上一份正常存档,下次登录下发的就是它
+            log.warning("updateProfile: REJECTED %s 违规=%s", uuid, bad)
+        else:
+            save_profile(uuid, profile)
+            log.info("updateProfile: saved %s", uuid)
     return envelope({"_t": "updateProfileRes", "id": {"$oid": oid()}})
 
 
 def h_popMessages(data, uuid):
-    return envelope({"_t": "popMessagesRes", "messages": []})
+    msgs = []
+    try:
+        from admin import pop_messages
+        msgs = pop_messages(uuid)
+        if msgs:
+            log.info("popMessages: 下发 %d 条给 %s: %s", len(msgs), uuid, [m.get("_id") for m in msgs])
+    except Exception as e:
+        log.warning("popMessages 队列读取失败: %s", e)
+    return envelope({"_t": "popMessagesRes", "messages": msgs})
 
 
 def h_getSystemStatus(data, uuid):
@@ -169,6 +314,13 @@ async def api(request: Request):
     if isinstance(data, dict):
         uuid = data.get("UUID")
     uuid = uuid or request.headers.get("userIdentifier") or "MMID-UNKNOWN"
+
+    if ADMIN_LAST_SEEN is not None and uuid and uuid != "MMID-UNKNOWN":
+        ADMIN_LAST_SEEN[uuid] = time.time()
+    ok, how = verify_req_checksum(ct, raw, request.headers.get("checksum"))
+    log.info("REQCHK method=%s ok=%s via=%s mode=%s uuid=%s", method, ok, how, CHECK_MODE, uuid)
+    if not ok and CHECK_MODE == "enforce":
+        return JSONResponse(envelope({"_t": "errorRes"}), status_code=403)
 
     handler = HANDLERS.get(method)
     if handler:
@@ -404,5 +556,5 @@ async def _add_checksum(request: Request, call_next):
             pass
     h = dict(resp.headers)
     h.pop("content-length", None)
-    h["checksum"] = hashlib.sha1(body + CHECKSUM_SALT).hexdigest()
+    h["checksum"] = hashlib.md5(body + CHECKSUM_SALT).hexdigest()  # 响应校验=MD5(data+salt),见 libAPP 0x61f330/0x9e15f0
     return _Resp(content=body, status_code=resp.status_code, headers=h, media_type=resp.media_type)
