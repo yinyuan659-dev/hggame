@@ -69,8 +69,13 @@ def patch():
         print('[✓] Already patched, nothing to do')
         return
 
-    # Append before the final if __name__ block, or at end
-    if 'if __name__' in content:
+    # Must be registered BEFORE the catch-all routes (/api/{path} and /{path}),
+    # otherwise GET /pay is swallowed and returns 404.
+    anchor = '@app.api_route("/api/{path:path}"'
+    if anchor in content:
+        i = content.index(anchor)
+        content = content[:i] + PAY_ROUTE.lstrip('\n') + '\n\n' + content[i:]
+    elif 'if __name__' in content:
         content = content.replace(
             'if __name__',
             PAY_ROUTE + '\nif __name__',
