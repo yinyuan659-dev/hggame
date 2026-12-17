@@ -273,10 +273,19 @@ except ImportError:          # 本地单测时没有 fastapi
     router = None
 
 
+def _cookie_values(request, name):
+    """同名 cookie 可能有多个(旧版后台设过 Path=/ 的 eadm),request.cookies 只保留最后一个,这里全部取出。"""
+    vals = []
+    for part in (request.headers.get("cookie") or "").split(";"):
+        k, _, v = part.strip().partition("=")
+        if k == name and v:
+            vals.append(v)
+    return vals
+
+
 def _authed(request):
-    tok = request.cookies.get("eadm")
-    exp = _SESSIONS.get(tok or "")
-    return bool(exp and exp > time.time())
+    now = time.time()
+    return any((_SESSIONS.get(t) or 0) > now for t in _cookie_values(request, "eadm"))
 
 
 def _who(request):
@@ -319,14 +328,17 @@ if router is not None:
         tok = secrets.token_urlsafe(32)
         _SESSIONS[tok] = time.time() + 12 * 3600
         resp = JSONResponse({"ok": True})
+        resp.delete_cookie("eadm", path="/")          # 清掉旧版后台留下的同名 cookie
         resp.set_cookie("eadm", tok, httponly=True, samesite="strict", secure=True, max_age=12 * 3600, path="/admin")
         return resp
 
     @router.post("/admin/api/logout")
     async def api_logout(request: Request):
-        _SESSIONS.pop(request.cookies.get("eadm") or "", None)
+        for t in _cookie_values(request, "eadm"):
+            _SESSIONS.pop(t, None)
         resp = JSONResponse({"ok": True})
         resp.delete_cookie("eadm", path="/admin")
+        resp.delete_cookie("eadm", path="/")
         return resp
 
     @router.get("/admin/api/me")
