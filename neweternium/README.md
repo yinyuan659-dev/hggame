@@ -16,7 +16,9 @@
 | `03_复现步骤.md` | 从零到成品的可复现命令流（dump→烤回→建包→合并→签名→装） |
 | `04_游戏更新拦截与私服对接.md` | 怎么断掉游戏更新锁死当前版本 + 私服对接计划 + **服务器信息** |
 | `05_新窗口开工交接.md` | 私服阶段开工交接 |
-| `06_私服存档同步交接.md` | **最新交接**：账户已通，剩存档 json/v3 同步（复制到新窗口接着干） |
+| `06_私服存档同步交接.md` | 账户已通、存档 json/v3 同步阶段的交接(历史) |
+| `07_响应checksum逆向交接.md` | frida 抓响应哈希数据的方法(其中 SHA1 假设已过时,见 08) |
+| `08_checksum定论_存档同步_GM后台.md` | **最新**:checksum 定论(请求 SHA1 / 响应 MD5)、存档同步实测、反作弊、GM 在线发放、Vue3 后台、踩坑 |
 | `server/` | 私服代码(FastAPI) + 部署工具(deploy.py) |
 | `scripts/` | 全部脚本（dump/烤回/arm64 组包/AXML patch/ELF 对比）+ `agent/dump.js` |
 | `data/` | `string_values.json`(1515 明文) / `string_refs.json` / `holder_classes.txt` |
