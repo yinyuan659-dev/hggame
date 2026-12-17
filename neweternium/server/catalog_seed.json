@@ -1,0 +1,442 @@
+[
+ {
+  "sku": "cosmetic_points_pack_1",
+  "title": "500装扮点数",
+  "title_en": "500 Cosmetic Points",
+  "description": "以[PRICE]价格获得500装扮点数。",
+  "price_usd": 4.99,
+  "price_cny": 30,
+  "rm_store": true,
+  "enabled": true
+ },
+ {
+  "sku": "gempack_5",
+  "title": "500宝石",
+  "title_en": "500 Gems",
+  "description": "以标准价格[PRICE]获得500宝石。 可以通过它来迅速提升你的英雄。",
+  "price_usd": 4.99,
+  "price_cny": 30,
+  "rm_store": true,
+  "enabled": true
+ },
+ {
+  "sku": "monthly_gems",
+  "title": "100宝石/天 需要每日登录游戏 持续30天",
+  "title_en": "100 Gems/Day each day you play for 30 Days",
+  "description": "从现在起，每天登录游戏你将免费获得100宝石，持续30天。 总计3,000宝石只需[PRICE]，这样的价格前所未有。 适合希望有一定投入的冒险者。",
+  "price_usd": 4.99,
+  "price_cny": 30,
+  "rm_store": true,
+  "enabled": true
+ },
+ {
+  "sku": "shrine_of_the_oracle",
+  "title": "100宝石/天 需要每日登录游戏 持续30天",
+  "title_en": "100 Gems/Day each day you play for 30 Days",
+  "description": "从现在起，每天登录游戏你将免费获得100宝石，持续30天。 总计3,000宝石只需[PRICE]，这样的价格前所未有。 适合希望有一定投入的冒险者。",
+  "price_usd": 4.99,
+  "price_cny": 30,
+  "rm_store": true,
+  "enabled": true
+ },
+ {
+  "sku": "cosmetic_points_pack_2",
+  "title": "1,100装扮点数",
+  "title_en": "1,100 Cosmetic Points",
+  "description": "以[PRICE]价格获得1,100装扮点数。",
+  "price_usd": 9.99,
+  "price_cny": 68,
+  "rm_store": true,
+  "enabled": true
+ },
+ {
+  "sku": "gempack_10",
+  "title": "1,200宝石",
+  "title_en": "1,200 Gems",
+  "description": "以[PRICE]获得1,200宝石。 相当于在标准购买的基础上额外赠送20%。",
+  "price_usd": 9.99,
+  "price_cny": 68,
+  "rm_store": true,
+  "enabled": true
+ },
+ {
+  "sku": "cosmetic_points_pack_3",
+  "title": "2,300装扮点数",
+  "title_en": "2,300 Cosmetic Points",
+  "description": "以[PRICE]价格获得2,300装扮点数。",
+  "price_usd": 19.99,
+  "price_cny": 128,
+  "rm_store": true,
+  "enabled": true
+ },
+ {
+  "sku": "gempack_20",
+  "title": "2,600宝石",
+  "title_en": "2,600 Gems",
+  "description": "购买2,600宝石仅需[PRICE]。 相当于在标准购买的基础上额外赠送30%。",
+  "price_usd": 19.99,
+  "price_cny": 128,
+  "rm_store": true,
+  "enabled": true
+ },
+ {
+  "sku": "cosmetic_points_pack_4",
+  "title": "6,000装扮点数",
+  "title_en": "6,000 Cosmetic Points",
+  "description": "以[PRICE]价格获得6,000装扮点数。",
+  "price_usd": 49.99,
+  "price_cny": 328,
+  "rm_store": true,
+  "enabled": true
+ },
+ {
+  "sku": "gempack_50",
+  "title": "7,500宝石",
+  "title_en": "7,500 Gems",
+  "description": "以[PRICE]获得7,500宝石。 相当于在标准购买的基础上额外赠送50%。",
+  "price_usd": 49.99,
+  "price_cny": 328,
+  "rm_store": true,
+  "enabled": true
+ },
+ {
+  "sku": "gempack_100",
+  "title": "17,000宝石",
+  "title_en": "17,000 Gems",
+  "description": "以[PRICE]获得17,000宝石。 这是购买宝石最为优惠的价格： 相当于在标准购买的基础上额外赠送70%。",
+  "price_usd": 99.99,
+  "price_cny": 648,
+  "rm_store": true,
+  "enabled": true
+ },
+ {
+  "sku": "event_pack_1",
+  "title": "活动礼包1",
+  "title_en": "Event Package 1",
+  "description": "",
+  "price_usd": 0.99,
+  "price_cny": 6,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "gold_bag",
+  "title": "一袋金币",
+  "title_en": "Bag of Gold",
+  "description": "内含5,000金币。",
+  "price_usd": 1.45,
+  "price_cny": 12,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "small_gold_bag",
+  "title": "一小袋金币",
+  "title_en": "Pouch of Gold",
+  "description": "内含2,000金币。",
+  "price_usd": 1.45,
+  "price_cny": 12,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "event_pack_2",
+  "title": "活动礼包2",
+  "title_en": "Event Package 2",
+  "description": "",
+  "price_usd": 1.99,
+  "price_cny": 12,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "event_pack_2b",
+  "title": "冒险者新手礼包",
+  "title_en": "Event Package 2B",
+  "description": "",
+  "price_usd": 1.99,
+  "price_cny": 12,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "gold_chest",
+  "title": "金币宝箱",
+  "title_en": "Chest of Gold",
+  "description": "一件装有11,000金币的宝箱。",
+  "price_usd": 2.95,
+  "price_cny": 18,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "event_pack_3",
+  "title": "活动礼包3",
+  "title_en": "Event Package 3",
+  "description": "",
+  "price_usd": 2.99,
+  "price_cny": 18,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "neon_emberstrike_fury_offer",
+  "title": "余烬之怒礼包",
+  "title_en": "Emberstrike Fury Offer",
+  "description": "",
+  "price_usd": 2.99,
+  "price_cny": 18,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "event_pack_4",
+  "title": "活动礼包4",
+  "title_en": "Event Package 4",
+  "description": "",
+  "price_usd": 3.99,
+  "price_cny": 25,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "event_pack_5",
+  "title": "活动礼包5",
+  "title_en": "Event Package 5",
+  "description": "",
+  "price_usd": 4.99,
+  "price_cny": 30,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "event_pack_7",
+  "title": "活动礼包7",
+  "title_en": "Event Package 7",
+  "description": "",
+  "price_usd": 4.99,
+  "price_cny": 30,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "pile_of_gems",
+  "title": "500宝石",
+  "title_en": "500 Gems",
+  "description": "获得500宝石。",
+  "price_usd": 4.99,
+  "price_cny": 30,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "stormblade",
+  "title": "风暴的交易",
+  "title_en": "Storm Deal",
+  "description": "获得风暴之刃。",
+  "price_usd": 4.99,
+  "price_cny": 30,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "stormgun",
+  "title": "风暴的交易",
+  "title_en": "Storm Deal",
+  "description": "获得风暴之枪",
+  "price_usd": 4.99,
+  "price_cny": 30,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "bag_of_gems",
+  "title": "1,200宝石",
+  "title_en": "1,200 Gems",
+  "description": "获得1,200宝石",
+  "price_usd": 9.99,
+  "price_cny": 68,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "event_pack_10",
+  "title": "等级成长礼包",
+  "title_en": "Event Package 10",
+  "description": "",
+  "price_usd": 9.99,
+  "price_cny": 68,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "event_pack_6",
+  "title": "活动礼包6",
+  "title_en": "Event Package 6",
+  "description": "",
+  "price_usd": 9.99,
+  "price_cny": 68,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "nbp2",
+  "title": "精灵的交易",
+  "title_en": "Special Offer",
+  "description": "获得限时优惠。",
+  "price_usd": 9.99,
+  "price_cny": 68,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "xagans_deal",
+  "title": "夏尔甘的新手礼包",
+  "title_en": "Xagan's Starting Kit",
+  "description": "获得夏尔甘这名强大的法师伙伴。 +750宝石 +5,000金币 +3宝石礼包",
+  "price_usd": 9.99,
+  "price_cny": 68,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "event_pack_13",
+  "title": "活动礼包13",
+  "title_en": "Event Package 13",
+  "description": "",
+  "price_usd": 12.99,
+  "price_cny": 88,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "event_pack_15",
+  "title": "活动礼包15",
+  "title_en": "Event Package 15",
+  "description": "",
+  "price_usd": 14.99,
+  "price_cny": 98,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "NBP1",
+  "title": "特别优惠",
+  "title_en": "Special Offer",
+  "description": "获得限时优惠。",
+  "price_usd": 19.99,
+  "price_cny": 128,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "event_pack_20",
+  "title": "活动礼包20",
+  "title_en": "Event Package 20",
+  "description": "",
+  "price_usd": 19.99,
+  "price_cny": 128,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "mastercraftersbounty",
+  "title": "大师工匠的赏金",
+  "title_en": "Special Offer",
+  "description": "获得限时优惠。",
+  "price_usd": 19.99,
+  "price_cny": 128,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "sack_of_gems",
+  "title": "2,500宝石",
+  "title_en": "2,500 Gems",
+  "description": "获得2,500宝石",
+  "price_usd": 19.99,
+  "price_cny": 128,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "event_pack_25",
+  "title": "活动礼包25",
+  "title_en": "Event Package 25",
+  "description": "",
+  "price_usd": 24.99,
+  "price_cny": 168,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "event_pack_30",
+  "title": "活动礼包30",
+  "title_en": "Event Package 30",
+  "description": "",
+  "price_usd": 29.99,
+  "price_cny": 198,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "box_of_gems",
+  "title": "6,500宝石",
+  "title_en": "6,500 Gems",
+  "description": "获得6,500宝石",
+  "price_usd": 49.99,
+  "price_cny": 328,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "event_pack_50",
+  "title": "活动礼包50",
+  "title_en": "Event Package 50",
+  "description": "",
+  "price_usd": 49.99,
+  "price_cny": 328,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "neon_legendary_chest",
+  "title": "霓虹传奇宝箱",
+  "title_en": "Neon Legendary Chest",
+  "description": "",
+  "price_usd": 49.99,
+  "price_cny": 328,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "event_pack_70",
+  "title": "活动礼包70",
+  "title_en": "Event Package 70",
+  "description": "",
+  "price_usd": 69.99,
+  "price_cny": 448,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "chest_of_gems",
+  "title": "14,000宝石",
+  "title_en": "14,000 Gems",
+  "description": "获得14,000宝石。",
+  "price_usd": 99.99,
+  "price_cny": 648,
+  "rm_store": false,
+  "enabled": true
+ },
+ {
+  "sku": "event_pack_100",
+  "title": "活动礼包100",
+  "title_en": "Event Package 100",
+  "description": "",
+  "price_usd": 99.99,
+  "price_cny": 648,
+  "rm_store": false,
+  "enabled": true
+ }
+]

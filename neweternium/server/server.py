@@ -484,6 +484,363 @@ async def mfp_link_token(player_id: str, request: Request):
 
 
 # catch-all for other mfp endpoints (players/{id}/authTokens linking, etc.)
+# ── Payment page (WebView in-app purchase) ────────────────────────────
+from fastapi.responses import HTMLResponse
+
+_pay_page_html = None
+def _load_pay_page():
+    global _pay_page_html
+    if _pay_page_html is None:
+        pay_path = os.path.join(os.path.dirname(__file__), "pay_page.html")
+        if os.path.exists(pay_path):
+            with open(pay_path, "r", encoding="utf-8") as f:
+                _pay_page_html = f.read()
+        else:
+            _pay_page_html = "<h1>pay_page.html not found</h1>"
+    return _pay_page_html
+
+@app.get("/pay", response_class=HTMLResponse)
+@app.get("/pay_page", response_class=HTMLResponse)
+async def serve_pay_page():
+    """Serves the payment page for in-game WebView purchase popup."""
+    return _load_pay_page()
+
+
+# ── PrivSrv paid orders (in-game WebView payment) ─────────────────────────
+import re as _re
+
+PAY_ALLOW_SIMULATE = os.environ.get("PAY_ALLOW_SIMULATE", "1") == "1"
+PAY_VERIFY = os.environ.get("PAY_VERIFY", "strict")  # strict | off
+
+# sku -> (price CNY, title). Keep in sync with patch_billing.py / pay_page.html
+PAY_PRODUCTS = {
+    "gempack_5": (6, "500 宝石"),
+    "gempack_10": (12, "1100 宝石"),
+    "gempack_20": (25, "2500 宝石"),
+    "gempack_50": (50, "6500 宝石"),
+    "gempack_100": (98, "14000 宝石"),
+    "buy_season": (30, "赛季通行证"),
+    "cosmetic_points_pack_1": (6, "外观点100"),
+    "cosmetic_points_pack_2": (12, "外观点250"),
+    "cosmetic_points_pack_3": (25, "外观点600"),
+    "cosmetic_points_pack_4": (50, "外观点1500"),
+}
+_ORDER_RE = _re.compile(r"PS\d{10}[0-9A-F]{8}")
+
+
+def _pay_db():
+    c = sqlite3.connect(DB)
+    c.execute("CREATE TABLE IF NOT EXISTS pay_orders("
+              "order_id TEXT PRIMARY KEY, sku TEXT, uuid TEXT, payload_id TEXT, "
+              "amount REAL, status TEXT, channel TEXT, trade_no TEXT, "
+              "created_at INTEGER, paid_at INTEGER, delivered_at INTEGER)")
+    return c
+
+
+def pay_mark_paid(order_id, channel, trade_no=""):
+    """created -> paid. Call this from the real Alipay/WeChat notify handler."""
+    c = _pay_db()
+    cur = c.execute("UPDATE pay_orders SET status='paid', channel=?, trade_no=?, paid_at=? "
+                    "WHERE order_id=? AND status='created'",
+                    (channel, trade_no, int(time.time()), order_id))
+    c.commit()
+    ok = cur.rowcount == 1
+    c.close()
+    log.info("PAY mark_paid order=%s channel=%s ok=%s", order_id, channel, ok)
+    return ok
+
+
+async def _pay_json(request):
+    try:
+        return await request.json()
+    except Exception:
+        return {}
+
+
+@app.post("/pay/api/create")
+async def pay_api_create(request: Request):
+    body = await _pay_json(request)
+    sku = str(body.get("sku") or "")
+    payload = str(body.get("payload") or "")
+    if sku not in PAY_PRODUCTS:
+        return JSONResponse({"ok": False, "error": "unknown sku"}, status_code=400)
+    uuid, payload_id = "", ""
+    try:
+        pj = json.loads(payload) if payload else {}
+        uuid = str(pj.get("UUID") or "")
+        payload_id = str(pj.get("payloadID") or "")
+    except Exception:
+        pass
+    order_id = "PS%d%s" % (int(time.time()), secrets.token_hex(4).upper())
+    amount = PAY_PRODUCTS[sku][0]
+    c = _pay_db()
+    c.execute("INSERT INTO pay_orders(order_id, sku, uuid, payload_id, amount, status, created_at) "
+              "VALUES(?,?,?,?,?,'created',?)",
+              (order_id, sku, uuid, payload_id, amount, int(time.time())))
+    c.commit()
+    c.close()
+    log.info("PAY create order=%s sku=%s amount=%s uuid=%s", order_id, sku, amount, uuid)
+    return JSONResponse({"ok": True, "order_id": order_id, "amount": amount})
+
+
+@app.post("/pay/api/simulate")
+async def pay_api_simulate(request: Request):
+    if not PAY_ALLOW_SIMULATE:
+        return JSONResponse({"ok": False, "error": "simulate disabled"}, status_code=403)
+    body = await _pay_json(request)
+    order_id = str(body.get("order_id") or "")
+    if not pay_mark_paid(order_id, "simulate"):
+        return JSONResponse({"ok": False, "error": "order not payable"}, status_code=400)
+    return JSONResponse({"ok": True})
+
+
+@app.get("/pay/api/status")
+async def pay_api_status(order_id: str = ""):
+    c = _pay_db()
+    row = c.execute("SELECT status FROM pay_orders WHERE order_id=?", (order_id,)).fetchone()
+    c.close()
+    return JSONResponse({"ok": bool(row), "status": row[0] if row else None})
+
+
+def h_createOrder(data, uuid):
+    """Game's receipt check after a purchase (Server::validateReceipt -> createOrder).
+    is_valid=true makes the client put the product into the PurchaseVault."""
+    data = data if isinstance(data, dict) else {}
+    product_id = str(data.get("product_id") or "")
+    log.info("createOrder uuid=%s data=%s", uuid,
+             {k: (str(v)[:120]) for k, v in data.items()})
+
+    def res(valid, why):
+        log.info("createOrder %s uuid=%s product=%s (%s)",
+                 "VALID" if valid else "REJECTED", uuid, product_id, why)
+        return envelope({"_t": "createOrderRes", "is_valid": bool(valid)})
+
+    if PAY_VERIFY == "off":
+        return res(True, "PAY_VERIFY=off")
+
+    blob = " ".join(str(v) for v in data.values())
+    m = _ORDER_RE.search(blob)
+    if not m:
+        return res(False, "no order id in request")
+    order_id = m.group(0)
+
+    c = _pay_db()
+    row = c.execute("SELECT sku, uuid, status FROM pay_orders WHERE order_id=?",
+                    (order_id,)).fetchone()
+    if not row:
+        c.close()
+        return res(False, "order %s not found" % order_id)
+    sku, o_uuid, status = row
+    if product_id and sku != product_id:
+        c.close()
+        return res(False, "sku mismatch order=%s has %s" % (order_id, sku))
+    if o_uuid and uuid and uuid != "MMID-UNKNOWN" and o_uuid != uuid:
+        c.close()
+        return res(False, "player mismatch order=%s belongs to %s" % (order_id, o_uuid))
+    cur = c.execute("UPDATE pay_orders SET status='delivered', delivered_at=? "
+                    "WHERE order_id=? AND status='paid'", (int(time.time()), order_id))
+    c.commit()
+    c.close()
+    if cur.rowcount != 1:
+        return res(False, "order %s status=%s (not paid, or already delivered)" % (order_id, status))
+    return res(True, "order %s delivered" % order_id)
+
+
+HANDLERS["createOrder"] = h_createOrder
+# ── end PrivSrv paid orders ───────────────────────────────────────────────
+
+
+# ── PrivSrv product catalog (admin-editable prices) ───────────────────────
+CATALOG_SEED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalog_seed.json")
+
+
+def _cat_db():
+    c = sqlite3.connect(DB)
+    c.execute("CREATE TABLE IF NOT EXISTS pay_products("
+              "sku TEXT PRIMARY KEY, title TEXT, title_en TEXT, description TEXT, "
+              "price_usd REAL, price_cny REAL, enabled INTEGER DEFAULT 1, sort INTEGER DEFAULT 0, "
+              "updated_at INTEGER)")
+    n = c.execute("SELECT COUNT(*) FROM pay_products").fetchone()[0]
+    if n == 0 and os.path.exists(CATALOG_SEED):
+        rows = json.load(open(CATALOG_SEED, encoding="utf-8"))
+        for i, r in enumerate(rows):
+            c.execute("INSERT OR IGNORE INTO pay_products(sku,title,title_en,description,price_usd,price_cny,enabled,sort,updated_at) "
+                      "VALUES(?,?,?,?,?,?,?,?,?)",
+                      (r["sku"], r.get("title") or r["sku"], r.get("title_en", ""), r.get("description", ""),
+                       r.get("price_usd"), r.get("price_cny"), 1 if r.get("enabled", True) else 0, i, int(time.time())))
+        c.commit()
+        log.info("PAY catalog seeded with %d products", len(rows))
+    return c
+
+
+def _fmt_cny(v):
+    v = float(v)
+    return "¥%d" % v if v == int(v) else "¥%.2f" % v
+
+
+def catalog_rows(only_enabled=True):
+    c = _cat_db()
+    q = "SELECT sku,title,title_en,description,price_usd,price_cny,enabled,sort FROM pay_products"
+    if only_enabled:
+        q += " WHERE enabled=1"
+    rows = c.execute(q + " ORDER BY sort, sku").fetchall()
+    c.close()
+    return [{"sku": r[0], "title": r[1], "title_en": r[2], "description": r[3], "price_usd": r[4],
+             "price_cny": r[5], "enabled": bool(r[6]), "sort": r[7]} for r in rows]
+
+
+class _LivePrices:
+    """dict-like view used by /pay/api/create: sku -> (price_cny, title), enabled only."""
+    def _get(self, sku):
+        c = _cat_db()
+        r = c.execute("SELECT price_cny,title FROM pay_products WHERE sku=? AND enabled=1", (sku,)).fetchone()
+        c.close()
+        return r
+
+    def __contains__(self, sku):
+        return self._get(sku) is not None
+
+    def __getitem__(self, sku):
+        r = self._get(sku)
+        if r is None:
+            raise KeyError(sku)
+        return (r[0], r[1])
+
+
+PAY_PRODUCTS = _LivePrices()
+
+
+@app.get("/pay/api/catalog.txt")
+async def pay_catalog_txt():
+    lines = []
+    for p in catalog_rows():
+        clean = lambda s: str(s or "").replace("\t", " ").replace("\n", " ")
+        lines.append("\t".join([clean(p["sku"]), clean(p["title"]), clean(p["description"]),
+                                _fmt_cny(p["price_cny"]), str(int(round(float(p["price_cny"]) * 1000000))), "CNY"]))
+    return PlainTextResponse("\n".join(lines) + "\n", media_type="text/plain; charset=utf-8")
+
+
+@app.get("/pay/api/catalog")
+async def pay_catalog_json():
+    return JSONResponse({"ok": True, "products": [
+        {"sku": p["sku"], "title": p["title"], "description": p["description"],
+         "price_cny": p["price_cny"], "price": _fmt_cny(p["price_cny"])} for p in catalog_rows()]})
+
+
+def _admin_ok(request):
+    try:
+        from admin import _authed
+        return _authed(request)
+    except Exception:
+        return False
+
+
+@app.get("/admin/api/prices")
+async def admin_prices_list(request: Request):
+    if not _admin_ok(request):
+        return JSONResponse({"ok": False, "msg": "未登录"}, status_code=401)
+    return JSONResponse({"ok": True, "products": catalog_rows(only_enabled=False)})
+
+
+@app.post("/admin/api/prices")
+async def admin_prices_update(request: Request):
+    if not _admin_ok(request):
+        return JSONResponse({"ok": False, "msg": "未登录"}, status_code=401)
+    try:
+        b = await request.json()
+    except Exception:
+        b = {}
+    sku = str(b.get("sku") or "")
+    sets, vals = [], []
+    if "price_cny" in b:
+        try:
+            v = round(float(b["price_cny"]), 2)
+        except Exception:
+            return JSONResponse({"ok": False, "msg": "价格不是数字"}, status_code=400)
+        if v <= 0 or v > 100000:
+            return JSONResponse({"ok": False, "msg": "价格超出范围"}, status_code=400)
+        sets.append("price_cny=?"); vals.append(v)
+    if "enabled" in b:
+        sets.append("enabled=?"); vals.append(1 if b["enabled"] else 0)
+    if "title" in b and str(b["title"]).strip():
+        sets.append("title=?"); vals.append(str(b["title"]).strip()[:60])
+    if not sku or not sets:
+        return JSONResponse({"ok": False, "msg": "参数不完整"}, status_code=400)
+    c = _cat_db()
+    cur = c.execute("UPDATE pay_products SET %s, updated_at=? WHERE sku=?" % ", ".join(sets),
+                    vals + [int(time.time()), sku])
+    c.commit(); c.close()
+    if cur.rowcount != 1:
+        return JSONResponse({"ok": False, "msg": "商品不存在"}, status_code=404)
+    log.info("PAY admin price update sku=%s %s by %s", sku, b, request.client.host if request.client else "?")
+    return JSONResponse({"ok": True})
+
+
+_PRICES_PAGE = """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>商品价格管理</title>
+<style>
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#f5f6f8;color:#1f2329}
+header{background:#fff;border-bottom:1px solid #e5e6eb;padding:14px 24px;display:flex;gap:16px;align-items:center}
+header h1{font-size:17px;margin:0}header a{font-size:13px;color:#3370ff;text-decoration:none}
+main{padding:20px 24px}#msg{font-size:13px;margin-bottom:12px;min-height:18px}
+table{border-collapse:collapse;width:100%;background:#fff;border:1px solid #e5e6eb;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid #eef0f3;text-align:left;white-space:nowrap}
+th{background:#fafbfc;color:#646a73;font-weight:500}td.num{text-align:right;font-variant-numeric:tabular-nums}
+input[type=number]{width:84px;padding:4px 6px;border:1px solid #d0d3d6;border-radius:4px;text-align:right}
+input[type=text]{width:180px;padding:4px 6px;border:1px solid #d0d3d6;border-radius:4px}
+button{padding:4px 12px;border:1px solid #3370ff;background:#3370ff;color:#fff;border-radius:4px;cursor:pointer;font-size:12px}
+button:disabled{opacity:.45;cursor:default}tr.off td{color:#a0a4aa}.ok{color:#1a7f37}.err{color:#cf222e}
+.tag{font-size:11px;padding:1px 6px;border-radius:3px;background:#eef3ff;color:#3370ff}
+</style></head><body>
+<header><h1>商品价格管理</h1><a href="/admin">← 返回后台</a></header>
+<main><div id="msg"></div>
+<table><thead><tr><th>商品 ID</th><th>名称</th><th class="num">原价 (USD)</th><th class="num">售价 (¥)</th><th>上架</th><th></th></tr></thead>
+<tbody id="rows"><tr><td colspan="6">加载中…</td></tr></tbody></table></main>
+<script>
+const $=s=>document.querySelector(s);
+function msg(t,c){const m=$('#msg');m.textContent=t;m.className=c||'';}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+async function load(){
+  const r=await fetch('/admin/api/prices',{credentials:'same-origin'});
+  if(r.status===401){msg('未登录，请先到 /admin 登录后再回来','err');$('#rows').innerHTML='';return;}
+  const j=await r.json();
+  $('#rows').innerHTML=j.products.map(p=>`<tr data-sku="${esc(p.sku)}" class="${p.enabled?'':'off'}">
+    <td>${esc(p.sku)}</td>
+    <td><input type="text" class="t" value="${esc(p.title)}"></td>
+    <td class="num">${p.price_usd==null?'-':'$'+p.price_usd}</td>
+    <td class="num"><input type="number" class="p" min="0.01" step="0.01" value="${p.price_cny}"></td>
+    <td><input type="checkbox" class="e" ${p.enabled?'checked':''}></td>
+    <td><button class="s">保存</button></td></tr>`).join('');
+}
+document.addEventListener('click',async ev=>{
+  if(!ev.target.classList.contains('s'))return;
+  const tr=ev.target.closest('tr'),b=ev.target;b.disabled=true;
+  const body={sku:tr.dataset.sku,price_cny:tr.querySelector('.p').value,enabled:tr.querySelector('.e').checked,title:tr.querySelector('.t').value};
+  try{const r=await fetch('/admin/api/prices',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+      const j=await r.json();
+      if(j.ok){msg('已保存 '+body.sku+'：¥'+body.price_cny+(body.enabled?'':'（已下架）'),'ok');tr.className=body.enabled?'':'off';}
+      else msg('保存失败：'+(j.msg||r.status),'err');}
+  catch(e){msg('保存失败：'+e.message,'err');}
+  b.disabled=false;
+});
+load();
+</script></body></html>"""
+
+
+@app.get("/admin/prices", response_class=HTMLResponse)
+async def admin_prices_page():
+    return HTMLResponse(_PRICES_PAGE)
+
+
+# The admin router's catch-all GET /admin/{path} was registered earlier and would
+# swallow these; move our three admin routes to the front of the routing table.
+for _p in ("/admin/prices", "/admin/api/prices"):
+    for _r in [r for r in app.router.routes if getattr(r, "path", None) == _p]:
+        app.router.routes.remove(_r)
+        app.router.routes.insert(0, _r)
+# ── end PrivSrv product catalog ───────────────────────────────────────────
+
+
 @app.api_route("/api/{path:path}", methods=["GET", "POST", "PUT", "DELETE", "PATCH"])
 async def mfp_other(path: str, request: Request):
     raw = await request.body()
@@ -566,3 +923,4 @@ def _rebuild_headers(raw_headers, body):
     out.append((b"content-length", str(len(body)).encode("latin-1")))
     out.append((b"checksum", hashlib.md5(body + CHECKSUM_SALT).hexdigest().encode("latin-1")))
     return out
+

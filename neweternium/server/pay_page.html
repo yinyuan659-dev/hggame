@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Eternium 充值</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+.card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 24px;
+    width: 100%;
+    max-width: 400px;
+    margin-top: 30px;
+}
+.title {
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+    background: linear-gradient(90deg, #e2b550, #f0d38a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.subtitle {
+    text-align: center;
+    color: rgba(255,255,255,0.6);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+.product-info {
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+.product-name {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+.product-desc {
+    color: rgba(255,255,255,0.5);
+    font-size: 13px;
+}
+.price-tag {
+    font-size: 32px;
+    font-weight: 800;
+    text-align: center;
+    color: #e2b550;
+    margin: 20px 0;
+}
+.pay-btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: transform 0.1s;
+}
+.pay-btn:active { transform: scale(0.97); }
+.btn-alipay {
+    background: linear-gradient(135deg, #1677ff, #4096ff);
+    color: #fff;
+}
+.btn-wechat {
+    background: linear-gradient(135deg, #07c160, #2aae67);
+    color: #fff;
+}
+.btn-test {
+    background: linear-gradient(135deg, #e2b550, #f0d38a);
+    color: #1a1a2e;
+}
+.btn-cancel {
+    background: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.6);
+    font-size: 15px;
+    font-weight: 400;
+}
+.status {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    min-height: 20px;
+}
+.status.success { color: #07c160; }
+.status.error { color: #ff4d4f; }
+.divider {
+    display: flex;
+    align-items: center;
+    margin: 16px 0;
+    color: rgba(255,255,255,0.3);
+    font-size: 12px;
+}
+.divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,0.15);
+}
+.divider::before { margin-right: 10px; }
+.divider::after { margin-left: 10px; }
+.loading {
+    display: none;
+    text-align: center;
+    padding: 40px;
+}
+.spinner {
+    width: 40px; height: 40px;
+    border: 3px solid rgba(255,255,255,0.2);
+    border-top-color: #e2b550;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 16px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div class="card" id="payCard">
+    <div class="title">Eternium 充值</div>
+    <div class="subtitle" id="orderInfo">加载中...</div>
+
+    <div class="product-info">
+        <div class="product-name" id="productName">-</div>
+        <div class="product-desc" id="productDesc">-</div>
+    </div>
+
+    <div class="price-tag" id="priceTag">-</div>
+
+    <!-- Real payment buttons (disabled until backend is ready) -->
+    <button class="pay-btn btn-alipay" id="btnAlipay" style="display:none;" onclick="payAlipay()">
+        支付宝支付
+    </button>
+    <button class="pay-btn btn-wechat" id="btnWechat" style="display:none;" onclick="payWechat()">
+        微信支付
+    </button>
+
+    <!-- Test / simulate button (always shown for now) -->
+    <button class="pay-btn btn-test" id="btnTest" onclick="simulatePayment()">
+        ✓ 模拟支付成功
+    </button>
+    <div class="subtitle" style="margin-top:4px;margin-bottom:12px;">（测试用，正式环境将显示支付宝/微信）</div>
+
+    <button class="pay-btn btn-cancel" onclick="cancelPayment()">取消</button>
+
+    <div class="status" id="status"></div>
+</div>
+
+<div class="loading" id="loadingView">
+    <div class="spinner"></div>
+    <div>处理中...</div>
+</div>
+
+<script>
+// ── Parse URL params ────────────────────────────────────────────────
+const params = new URLSearchParams(location.search);
+const sku = params.get('sku') || '';
+const payload = params.get('payload') || '';
+
+// ── Product info comes from the server catalog (admin-editable) ─────
+let product = null;
+
+async function loadProduct() {
+    try {
+        const r = await fetch('/pay/api/catalog');
+        const j = await r.json();
+        product = (j.products || []).find(function (p) { return p.sku === sku; }) || null;
+    } catch (e) { product = null; }
+    if (product) {
+        document.getElementById('productName').textContent = product.title;
+        document.getElementById('productDesc').textContent =
+            (product.description || '').replace('[PRICE]', product.price);
+        document.getElementById('priceTag').textContent = product.price;
+        document.getElementById('orderInfo').textContent = 'SKU: ' + sku;
+    } else {
+        document.getElementById('productName').textContent = '商品暂不可购买';
+        document.getElementById('productDesc').textContent = sku || '(无SKU)';
+        document.getElementById('priceTag').textContent = '-';
+        document.getElementById('status').textContent = '该商品未上架，请返回';
+        document.getElementById('status').className = 'status error';
+        document.getElementById('btnTest').disabled = true;
+    }
+    return product;
+}
+
+// ── Check if running in game WebView (PrivSrvBridge available) ──────
+const inGame = typeof PrivSrvBridge !== 'undefined';
+
+function setStatus(msg, cls) {
+    const el = document.getElementById('status');
+    el.textContent = msg;
+    el.className = 'status ' + (cls || '');
+}
+
+function showLoading(show) {
+    document.getElementById('payCard').style.display = show ? 'none' : 'block';
+    document.getElementById('loadingView').style.display = show ? 'block' : 'none';
+}
+
+// ── Server order (created on page open, verified by createOrder) ────
+let orderId = null;
+
+async function api(path, body) {
+    const r = await fetch(path, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+    });
+    let j = {};
+    try { j = await r.json(); } catch (e) {}
+    if (!r.ok || !j.ok) throw new Error(j.error || ('HTTP ' + r.status));
+    return j;
+}
+
+async function ensureOrder() {
+    if (orderId) return orderId;
+    const j = await api('/pay/api/create', { sku: sku, payload: payload });
+    orderId = j.order_id;
+    document.getElementById('orderInfo').textContent = '订单号: ' + orderId;
+    return orderId;
+}
+
+loadProduct().then(function (p) {
+    if (p) ensureOrder().catch(function (e) { setStatus('创建订单失败: ' + e.message, 'error'); });
+});
+
+// ── Simulate payment (TEST ONLY - server must allow PAY_ALLOW_SIMULATE) ──
+async function simulatePayment() {
+    if (!product) { setStatus('无效商品', 'error'); return; }
+    showLoading(true);
+    try {
+        const id = await ensureOrder();
+        await api('/pay/api/simulate', { order_id: id });
+        showLoading(false);
+        setStatus('支付成功！正在返回游戏...', 'success');
+        if (inGame) {
+            PrivSrvBridge.onPaymentSuccess(sku, id);
+        } else {
+            setStatus('支付成功! 订单 ' + id + ' (浏览器测试，无法回调游戏)', 'success');
+        }
+    } catch (e) {
+        showLoading(false);
+        setStatus('支付失败: ' + e.message, 'error');
+    }
+}
+
+// ── Cancel ───────────────────────────────────────────────────────────
+function cancelPayment() {
+    if (inGame) {
+        PrivSrvBridge.onPaymentCancel();
+    } else {
+        setStatus('已取消', '');
+        // In browser test, just show cancelled
+    }
+}
+
+// ── Alipay / WeChat (placeholder for future) ────────────────────────
+function payAlipay() {
+    setStatus('支付宝支付暂未对接', 'error');
+}
+function payWechat() {
+    setStatus('微信支付暂未对接', 'error');
+}
+</script>
+</body>
+</html>

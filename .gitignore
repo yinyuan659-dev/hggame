@@ -110,3 +110,13 @@ neweternium/server/admin_audit.log
 neweternium/server/eternium.db*
 neweternium/server/admin_dist/
 neweternium/admin-web/node_modules/
+
+# ==== 支付/打包临时产物 ====
+_billing_patch_work/
+game_data/
+static_dump/
+mongil_capture/
+__pycache__/
+*.log
+server_deployed.py
+neweternium/server/official_events.json
