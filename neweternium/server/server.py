@@ -310,6 +310,7 @@ async def api(request: Request):
     body = msg.get("body", {}) if isinstance(msg, dict) else {}
     method = body.get("_t", "?")
     data = body.get("data")
+    _REQ_SESSION.set(str(body.get("sessionID") or ""))  # PrivSrv single session
     uuid = None
     if isinstance(data, dict):
         uuid = data.get("UUID")
@@ -839,6 +840,98 @@ for _p in ("/admin/prices", "/admin/api/prices"):
         app.router.routes.remove(_r)
         app.router.routes.insert(0, _r)
 # ── end PrivSrv product catalog ───────────────────────────────────────────
+
+
+# ── PrivSrv single session (one active device per account) ────────────────
+import contextvars as _cv
+
+SINGLE_SESSION = os.environ.get("SINGLE_SESSION", "1") == "1"
+_REQ_SESSION = _cv.ContextVar("req_session", default="")
+
+
+def _sess_db():
+    c = sqlite3.connect(DB)
+    c.execute("CREATE TABLE IF NOT EXISTS play_sessions("
+              "uuid TEXT PRIMARY KEY, session_id TEXT, started_at INTEGER)")
+    return c
+
+
+def _sess_current(uuid):
+    c = _sess_db()
+    r = c.execute("SELECT session_id FROM play_sessions WHERE uuid=?", (uuid,)).fetchone()
+    c.close()
+    return r[0] if r else None
+
+
+def _sess_new(uuid):
+    sid = "S" + secrets.token_hex(16)
+    c = _sess_db()
+    c.execute("INSERT INTO play_sessions(uuid, session_id, started_at) VALUES(?,?,?) "
+              "ON CONFLICT(uuid) DO UPDATE SET session_id=excluded.session_id, started_at=excluded.started_at",
+              (uuid, sid, int(time.time())))
+    c.commit(); c.close()
+    return sid
+
+
+def _sess_stale(uuid, what):
+    """True when this request comes from a session that is no longer the active one."""
+    if not uuid or uuid == "MMID-UNKNOWN":
+        return False
+    cur = _sess_current(uuid)
+    if not cur:
+        return False          # no session recorded yet (e.g. client started before this patch)
+    got = _REQ_SESSION.get()
+    if got == cur:
+        return False
+    log.warning("SESSION stale %s uuid=%s got=%s current=%s%s", what, uuid,
+                (got or "-")[:12], cur[:12], "" if SINGLE_SESSION else " (log only)")
+    return SINGLE_SESSION
+
+
+_ss_startup = HANDLERS["startup"]
+_ss_update = HANDLERS["updateProfile"]
+_ss_pop = HANDLERS["popMessages"]
+_ss_order = HANDLERS.get("createOrder")
+
+
+def h_startup_session(data, uuid):
+    resp = _ss_startup(data, uuid)
+    if uuid and uuid != "MMID-UNKNOWN":
+        sid = _sess_new(uuid)
+        try:
+            resp["body"]["sessionID"] = sid
+        except Exception:
+            pass
+        log.info("SESSION new uuid=%s sid=%s", uuid, sid[:12])
+    return resp
+
+
+def h_updateProfile_session(data, uuid):
+    if _sess_stale(uuid, "updateProfile"):
+        return envelope({"_t": "updateIgnored", "reason": "loggedOnAnotherDevice"})
+    return _ss_update(data, uuid)
+
+
+def h_popMessages_session(data, uuid):
+    if _sess_stale(uuid, "popMessages"):
+        return envelope({"_t": "popMessagesRes", "messages": []})
+    return _ss_pop(data, uuid)
+
+
+def h_createOrder_session(data, uuid):
+    if _sess_stale(uuid, "createOrder"):
+        log.warning("createOrder REJECTED uuid=%s (stale session, order kept as paid - compensate manually) data=%s",
+                    uuid, {k: str(v)[:80] for k, v in (data or {}).items()})
+        return envelope({"_t": "createOrderRes", "is_valid": False})
+    return _ss_order(data, uuid)
+
+
+HANDLERS["startup"] = h_startup_session
+HANDLERS["updateProfile"] = h_updateProfile_session
+HANDLERS["popMessages"] = h_popMessages_session
+if _ss_order:
+    HANDLERS["createOrder"] = h_createOrder_session
+# ── end PrivSrv single session ────────────────────────────────────────────
 
 
 @app.api_route("/api/{path:path}", methods=["GET", "POST", "PUT", "DELETE", "PATCH"])

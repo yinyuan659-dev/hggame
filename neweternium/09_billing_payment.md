@@ -259,6 +259,19 @@ curl -sk https://gamemm.scddcx.com/pay/api/catalog.txt | head -3
 
 ---
 
+## 11. 单设备登录（顶号）
+
+`server/add_single_session.py`（在 `add_create_order.py`、`add_pricing.py` 之后执行）。同一账号同时只有一台设备有效，后登录的设备顶掉先登录的。
+
+- `startup`：服务器生成新的 `sessionID` 写进 `startupRes`，并记为该账号当前会话（表 `play_sessions`）。客户端会存下来，之后每个请求的 `body.sessionID` 都带它。
+- 旧设备 `updateProfile`：回 `{"_t":"updateIgnored"}`，**不保存**。客户端弹"NEWER PROFILE FOUND：There is a newer version of your profile on the server. Please restart the game..."，按钮为 Log Out / Exit Game。
+- 旧设备 `popMessages`：回空列表，邮件不出队（GM 发的宝石不会被旧设备领走后丢掉）。
+- 旧设备 `createOrder`：回 `is_valid=false`，订单保持 `paid` 不发货，日志 `createOrder REJECTED ... stale session`，需要人工补发。
+- 客户端自带的 `keepAlive` / `loggedOnAnotherDevice` 顶号弹窗在 1.50.31 里是死代码（没有任何地方调用），所以用 `updateIgnored` 通知旧设备。
+- 环境变量 `SINGLE_SESSION=0` 时只记日志不拦截。日志关键字：`SESSION new`、`SESSION stale`。
+
+---
+
 ## 附：已废弃的旧方案
 
 本文档早期版本描述的 free/credits 两种模式、`/shop` H5 积分商店、"点购买直接成功"的补丁，都没有部署到线上，已被本方案取代。
