@@ -12,6 +12,7 @@ body 两种编码：
 checksum: 响应头=MD5(排序后的响应JSON+salt);请求头=SHA1(J+salt),见 REQCHK(ETERNIUM_CHECK_MODE=log|enforce)。
 """
 import os, json, time, zlib, sqlite3, secrets, urllib.parse, logging, base64, hashlib
+import asyncpg
 
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse, PlainTextResponse
@@ -161,6 +162,34 @@ def sanity_check(uuid, new_profile):
 
 app = FastAPI()
 
+# === PG 连接池（推广奖励用） ===
+PG_POOL = None
+PG_DSN = os.environ.get("PG_DSN", "postgresql://eternium:eternium@eternium-pg:5432/eternium")
+
+@app.on_event("startup")
+async def _init_pg_pool():
+    global PG_POOL
+    PG_POOL = await asyncpg.create_pool(PG_DSN, min_size=2, max_size=10)
+    log.info("PG pool created for referral")
+
+    # 初始化推广返现依赖
+    from dependencies import set_pg_pool
+    set_pg_pool(PG_POOL)
+
+    # 初始化推广返现桥接
+    from services.referral_bridge import referral_bridge_init
+    referral_bridge_init(PG_POOL)
+
+    # 启动推广奖励邮件定时任务
+    from services.referral_mail_task import setup_referral_mail_task
+    setup_referral_mail_task(app, PG_POOL)
+
+@app.on_event("shutdown")
+async def _close_pg_pool():
+    global PG_POOL
+    if PG_POOL:
+        await PG_POOL.close()
+
 # ---------- admin 后台(admin.py 缺失或出错时不影响游戏服务) ----------
 try:
     from admin import router as admin_router, LAST_SEEN as ADMIN_LAST_SEEN
@@ -168,6 +197,17 @@ try:
 except Exception as _e:
     admin_router, ADMIN_LAST_SEEN = None, None
     log.warning("admin 后台未加载: %s", _e)
+
+# === 推广充值奖励路由 ===
+try:
+    from routers.admin_referral import router as admin_referral_router
+    from routers.player_referral import router as player_referral_router
+    from routers.h5_referral import router as h5_referral_router
+    app.include_router(admin_referral_router)
+    app.include_router(player_referral_router)
+    app.include_router(h5_referral_router)
+except Exception as e:
+    log.warning("推广路由注册失败: %s", e)
 
 
 # ---------- storage ----------
@@ -419,7 +459,7 @@ async def mfp_create_player(request: Request):
     if not a:
         # mmid empty = no game linked yet (set when client links its local game)
         a = dict(email=email, player_id=oid(), username=username,
-                 password=password, token="", verified=0, mmid="")
+                 password=password, token="", verified=1, mmid="")  # auto-verify for private server
     else:
         a["username"] = username or a["username"]
         a["password"] = password or a["password"]
