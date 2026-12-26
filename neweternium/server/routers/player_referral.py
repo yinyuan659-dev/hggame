@@ -2,6 +2,11 @@
 推广充值奖励 - 玩家 API
 文件路径: /root/eternium_server/routers/player_referral.py (宿主机)
          /app/routers/player_referral.py (容器内)
+
+修复:
+  - player["id"] 全部改为 player["uuid"]
+  - anchor_id 改为 anchor_code
+  - 移除对 players 表不存在字段的查询
 """
 
 from typing import Optional
@@ -32,11 +37,11 @@ async def get_my_rewards(
     """
     svc = ReferralService(db)
     rewards = await svc.get_player_rewards(
-        player_id=player["id"],
+        player_uuid=player["uuid"],
         page=page,
         page_size=page_size,
     )
-    balance = await svc.get_player_balance(player["id"])
+    balance = await svc.get_player_balance(player["uuid"])
 
     return {
         "success": True,
@@ -65,7 +70,7 @@ async def get_my_referees(
     """
     svc = ReferralService(db)
     referees = await svc.get_player_referees(
-        player_id=player["id"],
+        player_uuid=player["uuid"],
         page=page,
         page_size=page_size,
     )
@@ -87,19 +92,12 @@ async def get_my_balance(
 ):
     """获取当前玩家的推广余额信息"""
     svc = ReferralService(db)
-    balance = await svc.get_player_balance(player["id"])
-
-    # 获取邀请码（从 players 表中）
-    invite_code = await db.fetchval(
-        "SELECT invite_code FROM players WHERE id = $1",
-        player["id"],
-    )
+    balance = await svc.get_player_balance(player["uuid"])
 
     return {
         "success": True,
         "data": {
             **balance,
-            "invite_code": invite_code or "",
             "player_name": player.get("name", ""),
         },
     }
@@ -118,16 +116,11 @@ async def get_public_config(
     """
     获取当前玩家所属主播的推广奖励比例。
 
-    通过玩家的 anchor_id 确定所属主播，返回该主播的推广比例。
-    这个接口可以不需要登录，前端用来判断是否显示推广入口。
+    通过玩家的 anchor_code 确定所属主播，返回该主播的推广比例。
     """
-    # 获取玩家所属的主播
-    anchor_id = await db.fetchval(
-        "SELECT anchor_id FROM players WHERE id = $1",
-        player["id"],
-    )
+    anchor_code = player.get("anchor_code", "")
 
-    if not anchor_id:
+    if not anchor_code:
         return {
             "success": True,
             "data": {
@@ -138,7 +131,7 @@ async def get_public_config(
         }
 
     svc = ReferralService(db)
-    config = await svc.get_referral_config(anchor_id)
+    config = await svc.get_referral_config(anchor_code)
 
     return {
         "success": True,
@@ -154,19 +147,19 @@ async def get_public_config(
 
 @router.get(
     "/config-by-anchor",
-    summary="按主播ID查推广比例（公开）",
-    description="根据主播 ID 获取推广比例，H5 页面用",
+    summary="按主播 code 查推广比例（公开）",
+    description="根据主播 code 获取推广比例，H5 页面用",
 )
 async def get_config_by_anchor(
-    anchor_id: int = Query(..., description="主播 ID"),
+    anchor_code: str = Query(..., description="主播 code（如 T001）"),
     db=Depends(get_db),
 ):
     """
-    根据 anchor_id 获取推广奖励比例。
+    根据 anchor_code 获取推广奖励比例。
     H5 推广中心页面用，不需要登录态。
     """
     svc = ReferralService(db)
-    config = await svc.get_referral_config(anchor_id)
+    config = await svc.get_referral_config(anchor_code.strip().upper())
 
     return {
         "success": True,
