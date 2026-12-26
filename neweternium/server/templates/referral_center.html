@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>推广中心</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(180deg, #0a0e1a 0%, #1a1f35 50%, #0d1225 100%);
+            color: #e0e6f0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* 顶部关闭按钮 */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: rgba(10, 14, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(100, 140, 255, 0.15);
+        }
+
+        .header-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #c8d6f0;
+            letter-spacing: 1px;
+        }
+
+        .close-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid rgba(100, 140, 255, 0.3);
+            background: rgba(100, 140, 255, 0.1);
+            color: #8fa8d8;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .close-btn:active {
+            background: rgba(100, 140, 255, 0.3);
+            transform: scale(0.95);
+        }
+
+        /* 内容区域 */
+        .content {
+            padding: 60px 16px 20px 16px;
+        }
+
+        /* 收益卡片 */
+        .balance-card {
+            background: linear-gradient(135deg, #1e2747 0%, #2a3560 50%, #1e2747 100%);
+            border-radius: 16px;
+            padding: 24px 20px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(100, 140, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .balance-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(100, 140, 255, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .balance-label {
+            font-size: 13px;
+            color: #7a8db5;
+            margin-bottom: 8px;
+        }
+
+        .balance-amount {
+            font-size: 36px;
+            font-weight: 700;
+            color: #ffd866;
+            text-shadow: 0 0 20px rgba(255, 216, 102, 0.3);
+            margin-bottom: 20px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .balance-amount .unit {
+            font-size: 16px;
+            color: #bfa54a;
+            margin-left: 4px;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 0;
+        }
+
+        .stat-item {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .stat-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 4px;
+            bottom: 4px;
+            width: 1px;
+            background: rgba(100, 140, 255, 0.15);
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 600;
+            color: #c8d6f0;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #5a6d8e;
+        }
+
+        /* 邀请码区域 */
+        .invite-section {
+            background: linear-gradient(135deg, #1a2240 0%, #242f52 100%);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(100, 140, 255, 0.15);
+        }
+
+        .invite-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .invite-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #9fb3d8;
+        }
+
+        .reward-badge {
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: linear-gradient(90deg, rgba(255, 180, 50, 0.15), rgba(255, 216, 102, 0.1));
+            color: #ffd866;
+            border: 1px solid rgba(255, 216, 102, 0.3);
+        }
+
+        .invite-code-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .invite-code {
+            flex: 1;
+            padding: 10px 16px;
+            background: rgba(10, 14, 26, 0.6);
+            border: 1px solid rgba(100, 140, 255, 0.2);
+            border-radius: 8px;
+            color: #ffd866;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+        }
+
+        .copy-btn {
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: none;
+            background: linear-gradient(135deg, #3a5fcd, #5577e0);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:active {
+            transform: scale(0.95);
+            opacity: 0.8;
+        }
+
+        /* 提示信息 */
+        .info-tip {
+            background: rgba(100, 140, 255, 0.08);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            font-size: 13px;
+            color: #7a8db5;
+            line-height: 1.6;
+            border-left: 3px solid rgba(100, 140, 255, 0.4);
+        }
+
+        /* 标签切换 */
+        .tab-bar {
+            display: flex;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(100, 140, 255, 0.1);
+        }
+
+        .tab-item {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            font-size: 14px;
+            color: #5a6d8e;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.2s;
+        }
+
+        .tab-item.active {
+            color: #c8d6f0;
+            font-weight: 600;
+        }
+
+        .tab-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 25%;
+            width: 50%;
+            height: 2px;
+            background: linear-gradient(90deg, #3a5fcd, #5577e0);
+            border-radius: 1px;
+        }
+
+        /* 列表区域 */
+        .list-section {
+            background: rgba(20, 26, 48, 0.6);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(100, 140, 255, 0.1);
+        }
+
+        .list-item {
+            display: flex;
+            align-items: center;
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(100, 140, 255, 0.06);
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+        }
+
+        .list-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2a3560, #3a5080);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #8fa8d8;
+            margin-right: 12px;
+            flex-shrink: 0;
+            border: 1px solid rgba(100, 140, 255, 0.2);
+        }
+
+        .list-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .list-name {
+            font-size: 14px;
+            color: #c8d6f0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .list-desc {
+            font-size: 12px;
+            color: #5a6d8e;
+            margin-top: 2px;
+        }
+
+        .list-amount {
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffd866;
+            white-space: nowrap;
+            margin-left: 8px;
+        }
+
+        .list-amount.negative {
+            color: #ff6b6b;
+        }
+
+        /* 空状态 */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #4a5a7e;
+        }
+
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+            opacity: 0.3;
+        }
+
+        .empty-text {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* 未开启推广的提示 */
+        .disabled-notice {
+            background: rgba(255, 107, 107, 0.08);
+            border: 1px solid rgba(255, 107, 107, 0.2);
+            border-radius: 12px;
+            padding: 24px 20px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .disabled-notice .notice-icon {
+            font-size: 36px;
+            margin-bottom: 8px;
+            opacity: 0.5;
+        }
+
+        .disabled-notice .notice-text {
+            font-size: 14px;
+            color: #8fa8d8;
+            line-height: 1.6;
+        }
+
+        /* Toast 提示 */
+        .toast {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background: rgba(0, 0, 0, 0.85);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            z-index: 999;
+            opacity: 0;
+            transition: all 0.3s;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* 加载更多 */
+        .load-more {
+            text-align: center;
+            padding: 12px;
+            color: #5a6d8e;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .load-more:active {
+            color: #8fa8d8;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部栏 -->
+    <div class="header">
+        <div class="header-title">推广中心</div>
+        <div class="close-btn" onclick="closePage()">X</div>
+    </div>
+
+    <div class="content">
+        <!-- 未开启推广提示（条件显示） -->
+        <div class="disabled-notice" id="disabledNotice" style="display: none;">
+            <div class="notice-icon">--</div>
+            <div class="notice-text">
+                当前版本暂未开启推广奖励功能<br>
+                请关注后续更新
+            </div>
+        </div>
+
+        <!-- 收益卡片 -->
+        <div class="balance-card" id="balanceCard">
+            <div class="balance-label">当前余额 (钻石)</div>
+            <div class="balance-amount">
+                <span id="balanceValue">{{BALANCE}}</span>
+                <span class="unit">钻石</span>
+            </div>
+            <div class="stats-row">
+                <div class="stat-item">
+                    <div class="stat-value" id="totalEarned">{{TOTAL_EARNED}}</div>
+                    <div class="stat-label">累计收益</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="refereeCount">{{REFEREE_COUNT}}</div>
+                    <div class="stat-label">邀请人数</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="rewardPercent">{{REWARD_PERCENT}}%</div>
+                    <div class="stat-label">返现比例</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 邀请码 -->
+        <div class="invite-section">
+            <div class="invite-header">
+                <div class="invite-title">我的邀请码</div>
+                <div class="reward-badge" id="rewardBadge">好友充值返 {{REWARD_PERCENT}}%</div>
+            </div>
+            <div class="invite-code-box">
+                <div class="invite-code" id="inviteCode">{{INVITE_CODE}}</div>
+                <button class="copy-btn" onclick="copyCode()">复制</button>
+            </div>
+        </div>
+
+        <!-- 使用说明 -->
+        <div class="info-tip">
+            邀请好友使用你的邀请码注册，好友每次充值你都能获得
+            <strong style="color: #ffd866;">{{REWARD_PERCENT}}%</strong>
+            的钻石奖励。奖励将通过游戏内邮件自动发放。
+        </div>
+
+        <!-- 标签切换 -->
+        <div class="tab-bar">
+            <div class="tab-item active" data-tab="rewards" onclick="switchTab('rewards')">收益记录</div>
+            <div class="tab-item" data-tab="referees" onclick="switchTab('referees')">邀请的人</div>
+        </div>
+
+        <!-- 收益记录列表 -->
+        <div class="list-section" id="rewardsTab">
+            <div id="rewardsList"></div>
+            <div class="empty-state" id="rewardsEmpty" style="display: none;">
+                <div class="empty-icon">---</div>
+                <div class="empty-text">暂无收益记录<br>邀请好友充值即可获得奖励</div>
+            </div>
+        </div>
+
+        <!-- 邀请的人列表 -->
+        <div class="list-section" id="refereesTab" style="display: none;">
+            <div id="refereesList"></div>
+            <div class="empty-state" id="refereesEmpty" style="display: none;">
+                <div class="empty-icon">---</div>
+                <div class="empty-text">还没有邀请好友<br>分享你的邀请码开始推广吧</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ============================================================
+        // 页面数据（服务端渲染注入）
+        // ============================================================
+        var REWARD_ENABLED = {{REWARD_ENABLED}};
+        var REWARDS_DATA = {{REWARDS_DATA}};
+        var REFEREES_DATA = {{REFEREES_DATA}};
+        var TOKEN = "{{TOKEN}}";
+        var API_BASE = "{{API_BASE}}";
+
+        // ============================================================
+        // 初始化
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!REWARD_ENABLED) {
+                document.getElementById('disabledNotice').style.display = 'block';
+                document.getElementById('balanceCard').style.opacity = '0.5';
+            }
+            renderRewardsList(REWARDS_DATA);
+            renderRefereesList(REFEREES_DATA);
+        });
+
+        // ============================================================
+        // 渲染收益列表
+        // ============================================================
+        function renderRewardsList(items) {
+            var container = document.getElementById('rewardsList');
+            var empty = document.getElementById('rewardsEmpty');
+
+            if (!items || items.length === 0) {
+                container.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+
+            empty.style.display = 'none';
+            var html = '';
+            for (var i = 0; i < items.length; i++) {
+                var item = items[i];
+                var date = new Date(item.created_at);
+                var dateStr = (date.getMonth() + 1) + '/' + date.getDate() + ' ' +
+                    padZero(date.getHours()) + ':' + padZero(date.getMinutes());
+                var initial = (item.referee_name || '?').charAt(0);
+
+                html += '<div class="list-item">' +
+                    '<div class="list-avatar">' + escapeHtml(initial) + '</div>' +
+                    '<div class="list-info">' +
+                        '<div class="list-name">' + escapeHtml(item.referee_name || '未知玩家') + ' 充值</div>' +
+                        '<div class="list-desc">' + escapeHtml(dateStr) +
+                            ' | 充值 ' + escapeHtml(item.recharge_amount) + '</div>' +
+                    '</div>' +
+                    '<div class="list-amount">+' + escapeHtml(item.reward_amount) + '</div>' +
+                '</div>';
+            }
+            container.innerHTML = html;
+        }
+
+        // ============================================================
+        // 渲染邀请人列表
+        // ============================================================
+        function renderRefereesList(items) {
+            var container = document.getElementById('refereesList');
+            var empty = document.getElementById('refereesEmpty');
+
+            if (!items || items.length === 0) {
+                container.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+
+            empty.style.display = 'none';
+            var html = '';
+            for (var i = 0; i < items.length; i++) {
+                var item = items[i];
+                var date = new Date(item.first_recharge_at);
+                var dateStr = (date.getMonth() + 1) + '/' + date.getDate();
+                var initial = (item.referee_name || '?').charAt(0);
+
+                html += '<div class="list-item">' +
+                    '<div class="list-avatar">' + escapeHtml(initial) + '</div>' +
+                    '<div class="list-info">' +
+                        '<div class="list-name">' + escapeHtml(item.referee_name || '未知玩家') + '</div>' +
+                        '<div class="list-desc">' + escapeHtml(dateStr) +
+                            ' 加入 | 充值 ' + item.recharge_count + ' 次</div>' +
+                    '</div>' +
+                    '<div class="list-amount">+' + escapeHtml(item.total_reward) + '</div>' +
+                '</div>';
+            }
+            container.innerHTML = html;
+        }
+
+        // ============================================================
+        // 标签切换
+        // ============================================================
+        function switchTab(tab) {
+            var tabs = document.querySelectorAll('.tab-item');
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+                if (tabs[i].getAttribute('data-tab') === tab) {
+                    tabs[i].classList.add('active');
+                }
+            }
+
+            document.getElementById('rewardsTab').style.display =
+                tab === 'rewards' ? 'block' : 'none';
+            document.getElementById('refereesTab').style.display =
+                tab === 'referees' ? 'block' : 'none';
+        }
+
+        // ============================================================
+        // 复制邀请码
+        // ============================================================
+        function copyCode() {
+            var code = document.getElementById('inviteCode').textContent;
+            if (!code || code === '暂无') {
+                showToast('暂无邀请码');
+                return;
+            }
+
+            // 尝试使用 Clipboard API
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(code).then(function() {
+                    showToast('邀请码已复制');
+                }).catch(function() {
+                    fallbackCopy(code);
+                });
+            } else {
+                fallbackCopy(code);
+            }
+        }
+
+        function fallbackCopy(text) {
+            var textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('邀请码已复制');
+            } catch (e) {
+                showToast('复制失败，请手动复制');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // ============================================================
+        // 关闭页面
+        // ============================================================
+        function closePage() {
+            // 方式1: 通过 JS Bridge 关闭（Android WebView）
+            if (window.GameBridge && typeof window.GameBridge.closeWebView === 'function') {
+                window.GameBridge.closeWebView();
+                return;
+            }
+
+            // 方式2: 通过 iOS JS Bridge
+            if (window.webkit && window.webkit.messageHandlers &&
+                window.webkit.messageHandlers.closeWebView) {
+                window.webkit.messageHandlers.closeWebView.postMessage({});
+                return;
+            }
+
+            // 方式3: 尝试 window.close
+            try {
+                window.close();
+            } catch (e) {
+                // 方式4: 返回上一页
+                history.back();
+            }
+        }
+
+        // ============================================================
+        // Toast 提示
+        // ============================================================
+        function showToast(msg) {
+            var el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            setTimeout(function() {
+                el.classList.remove('show');
+            }, 2000);
+        }
+
+        // ============================================================
+        // 工具函数
+        // ============================================================
+        function padZero(n) {
+            return n < 10 ? '0' + n : '' + n;
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            str = String(str);
+            var div = document.createElement('div');
+            div.appendChild(document.createTextNode(str));
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
